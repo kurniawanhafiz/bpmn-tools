@@ -1,0 +1,2 @@
+lxml>=4.9
+matplotlib>=3.5   # only for PNG previews (build.py / check.py --preview)
