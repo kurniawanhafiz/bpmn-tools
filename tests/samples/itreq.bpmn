@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_pool_pengajuan_layanan_it" name="Pengajuan Layanan IT" processRef="Process_pool_pengajuan_layanan_it" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_pool_pengajuan_layanan_it" name="Pengajuan Layanan IT" isExecutable="false">
+    <bpmn:startEvent id="start_pengajuan_masuk" name="Pengajuan masuk" />
+    <bpmn:receiveTask id="t_terima_formulir_pengajuan_it" name="Terima formulir pengajuan IT" />
+    <bpmn:scriptTask id="t_validasi_kelengkapan_tiket" name="Validasi kelengkapan tiket">
+      <bpmn:script>function validateTicket(ticket) { return !!ticket.requester &amp;&amp; !!ticket.description &amp;&amp; !!ticket.category; }</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:businessRuleTask id="t_tentukan_prioritas_tiket" name="Tentukan prioritas tiket" />
+    <bpmn:sendTask id="t_minta_klarifikasi_pemohon" name="Minta klarifikasi pemohon" />
+    <bpmn:eventBasedGateway id="evgw_menunggu_respons_atau_batas" name="Menunggu respons atau batas waktu" instantiate="false" />
+    <bpmn:intermediateCatchEvent id="ev_klarifikasi_diterima" name="Klarifikasi diterima">
+      <bpmn:messageEventDefinition />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="ev_48_jam_tanpa_respons" name="48 jam tanpa respons">
+      <bpmn:timerEventDefinition />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:subProcess id="sub_penanganan_gangguan_it" name="Penanganan gangguan IT">
+      <bpmn:startEvent id="start_mulai_penanganan" name="Mulai penanganan" />
+      <bpmn:userTask id="t_diagnosis_awal" name="Diagnosis awal" />
+      <bpmn:manualTask id="t_lakukan_perbaikan" name="Lakukan perbaikan" />
+      <bpmn:userTask id="t_uji_hasil_perbaikan" name="Uji hasil perbaikan" />
+      <bpmn:endEvent id="end_penanganan_selesai" name="Penanganan selesai" />
+      <bpmn:sequenceFlow id="Flow_Id_292832a9-29a0-4394-ac24-da29eba5ac76" name="" sourceRef="start_mulai_penanganan" targetRef="t_diagnosis_awal" />
+      <bpmn:sequenceFlow id="Flow_df80c316-76fe-4e55-8cd8-546df336a3b3" name="" sourceRef="t_diagnosis_awal" targetRef="t_lakukan_perbaikan" />
+      <bpmn:sequenceFlow id="Flow_Id_38f45f79-5430-4a9c-a405-76752c365603" name="" sourceRef="t_lakukan_perbaikan" targetRef="t_uji_hasil_perbaikan" />
+      <bpmn:sequenceFlow id="Flow_acf9aed6-93e0-470d-a41c-efd03d2705ca" name="" sourceRef="t_uji_hasil_perbaikan" targetRef="end_penanganan_selesai" />
+    </bpmn:subProcess>
+    <bpmn:boundaryEvent id="bnd_pengingat_sla_2_jam" name="Pengingat SLA 2 jam" attachedToRef="sub_penanganan_gangguan_it" cancelActivity="false">
+      <bpmn:timerEventDefinition />
+    </bpmn:boundaryEvent>
+    <bpmn:sendTask id="t_kirim_hasil_penanganan" name="Kirim hasil penanganan" />
+    <bpmn:endEvent id="end_tiket_selesai" name="Tiket selesai" />
+    <bpmn:manualTask id="t_tutup_tiket_tanpa_respons" name="Tutup tiket tanpa respons" />
+    <bpmn:endEvent id="end_tiket_ditutup" name="Tiket ditutup" />
+    <bpmn:sendTask id="t_kirim_pengingat_ke_teknisi" name="Kirim pengingat ke teknisi" />
+    <bpmn:endEvent id="end_pengingat_terkirim" name="Pengingat terkirim" />
+    <bpmn:textAnnotation id="note_timer_2_jam_bersifat_non_int"><bpmn:text>Timer 2 jam bersifat non-interrupting: proses penanganan tetap berjalan, sementara pengingat dikirim ke teknisi.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:sequenceFlow id="Flow_Id_4ee962df-2fe0-4103-843a-381a87604918" name="" sourceRef="start_pengajuan_masuk" targetRef="t_terima_formulir_pengajuan_it" />
+    <bpmn:sequenceFlow id="Flow_Id_55cf0c6c-6cde-44e1-9765-76fbbff519d8" name="" sourceRef="t_terima_formulir_pengajuan_it" targetRef="t_validasi_kelengkapan_tiket" />
+    <bpmn:sequenceFlow id="Flow_f0ec4bc2-c4a4-4cfc-9b22-8827e3f165a8" name="" sourceRef="t_validasi_kelengkapan_tiket" targetRef="t_tentukan_prioritas_tiket" />
+    <bpmn:sequenceFlow id="Flow_Id_26da6fc1-45fd-43ad-882d-678b0e28a237" name="" sourceRef="t_tentukan_prioritas_tiket" targetRef="t_minta_klarifikasi_pemohon" />
+    <bpmn:sequenceFlow id="Flow_c05e253f-673b-4bad-adaf-a43f1649a23c" name="" sourceRef="t_minta_klarifikasi_pemohon" targetRef="evgw_menunggu_respons_atau_batas" />
+    <bpmn:sequenceFlow id="Flow_Id_5307c19d-4a3e-4487-9bf1-98ffe5dc72bc" name="Klarifikasi diterima" sourceRef="evgw_menunggu_respons_atau_batas" targetRef="ev_klarifikasi_diterima" />
+    <bpmn:sequenceFlow id="Flow_Id_033e8acd-61d0-4376-a3a4-63911da1ef73" name="Batas waktu habis" sourceRef="evgw_menunggu_respons_atau_batas" targetRef="ev_48_jam_tanpa_respons" />
+    <bpmn:sequenceFlow id="Flow_Id_28582623-2684-4260-8b25-defa3a4a8218" name="" sourceRef="ev_klarifikasi_diterima" targetRef="sub_penanganan_gangguan_it" />
+    <bpmn:sequenceFlow id="Flow_a5ebb62e-68ea-44c3-b85b-3f7afb007275" name="" sourceRef="ev_48_jam_tanpa_respons" targetRef="t_tutup_tiket_tanpa_respons" />
+    <bpmn:sequenceFlow id="Flow_Id_47ec2f97-9fcf-4559-9cfb-7242f0a3ebcd" name="" sourceRef="t_tutup_tiket_tanpa_respons" targetRef="end_tiket_ditutup" />
+    <bpmn:sequenceFlow id="Flow_Id_6e649519-f3e0-4389-a53e-453006dcd770" name="" sourceRef="sub_penanganan_gangguan_it" targetRef="t_kirim_hasil_penanganan" />
+    <bpmn:sequenceFlow id="Flow_Id_71b532db-1a71-4d9e-b89a-81b1a611026f" name="" sourceRef="t_kirim_hasil_penanganan" targetRef="end_tiket_selesai" />
+    <bpmn:sequenceFlow id="Flow_eb013920-1e39-4df7-824e-08731c1c7d78" name="" sourceRef="bnd_pengingat_sla_2_jam" targetRef="t_kirim_pengingat_ke_teknisi" />
+    <bpmn:sequenceFlow id="Flow_fd37bba7-65bf-4b14-8da5-d769771ed0d0" name="" sourceRef="t_kirim_pengingat_ke_teknisi" targetRef="end_pengingat_terkirim" />
+    <bpmn:association id="Association_e6bcb317-7387-4511-b1f6-c3ebd3352688" sourceRef="t_tentukan_prioritas_tiket" targetRef="note_timer_2_jam_bersifat_non_int" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_pool_pengajuan_layanan_it_di" bpmnElement="Participant_pool_pengajuan_layanan_it" isHorizontal="true">
+        <dc:Bounds x="30" y="30" width="1964" height="450" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_pengajuan_masuk_di" bpmnElement="start_pengajuan_masuk">
+        <dc:Bounds x="148" y="130" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="113" y="164" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_terima_formulir_pengajuan_it_di" bpmnElement="t_terima_formulir_pengajuan_it">
+        <dc:Bounds x="234" y="110" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_validasi_kelengkapan_tiket_di" bpmnElement="t_validasi_kelengkapan_tiket">
+        <dc:Bounds x="390" y="110" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_tentukan_prioritas_tiket_di" bpmnElement="t_tentukan_prioritas_tiket">
+        <dc:Bounds x="546" y="110" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_minta_klarifikasi_pemohon_di" bpmnElement="t_minta_klarifikasi_pemohon">
+        <dc:Bounds x="702" y="110" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="evgw_menunggu_respons_atau_batas_di" bpmnElement="evgw_menunggu_respons_atau_batas">
+        <dc:Bounds x="858" y="125" width="40" height="40" />
+        <bpmndi:BPMNLabel><dc:Bounds x="900" y="95" width="100" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev_klarifikasi_diterima_di" bpmnElement="ev_klarifikasi_diterima">
+        <dc:Bounds x="954" y="130" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="919" y="164" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev_48_jam_tanpa_respons_di" bpmnElement="ev_48_jam_tanpa_respons">
+        <dc:Bounds x="954" y="275" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="919" y="309" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sub_penanganan_gangguan_it_di" bpmnElement="sub_penanganan_gangguan_it" isExpanded="true">
+        <dc:Bounds x="1040" y="75" width="644" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_mulai_penanganan_di" bpmnElement="start_mulai_penanganan">
+        <dc:Bounds x="1070" y="135" width="30" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_diagnosis_awal_di" bpmnElement="t_diagnosis_awal">
+        <dc:Bounds x="1156" y="115" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_lakukan_perbaikan_di" bpmnElement="t_lakukan_perbaikan">
+        <dc:Bounds x="1312" y="115" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_uji_hasil_perbaikan_di" bpmnElement="t_uji_hasil_perbaikan">
+        <dc:Bounds x="1468" y="115" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_penanganan_selesai_di" bpmnElement="end_penanganan_selesai">
+        <dc:Bounds x="1624" y="135" width="30" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Id_292832a9-29a0-4394-ac24-da29eba5ac76_di" bpmnElement="Flow_Id_292832a9-29a0-4394-ac24-da29eba5ac76">
+        <di:waypoint x="1100" y="150" />
+        <di:waypoint x="1156" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_df80c316-76fe-4e55-8cd8-546df336a3b3_di" bpmnElement="Flow_df80c316-76fe-4e55-8cd8-546df336a3b3">
+        <di:waypoint x="1256" y="150" />
+        <di:waypoint x="1312" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_38f45f79-5430-4a9c-a405-76752c365603_di" bpmnElement="Flow_Id_38f45f79-5430-4a9c-a405-76752c365603">
+        <di:waypoint x="1412" y="150" />
+        <di:waypoint x="1468" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_acf9aed6-93e0-470d-a41c-efd03d2705ca_di" bpmnElement="Flow_acf9aed6-93e0-470d-a41c-efd03d2705ca">
+        <di:waypoint x="1568" y="150" />
+        <di:waypoint x="1624" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="bnd_pengingat_sla_2_jam_di" bpmnElement="bnd_pengingat_sla_2_jam">
+        <dc:Bounds x="1058" y="204" width="22" height="22" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1082" y="220" width="100" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_kirim_hasil_penanganan_di" bpmnElement="t_kirim_hasil_penanganan">
+        <dc:Bounds x="1740" y="110" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_tiket_selesai_di" bpmnElement="end_tiket_selesai">
+        <dc:Bounds x="1896" y="130" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1861" y="164" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_tutup_tiket_tanpa_respons_di" bpmnElement="t_tutup_tiket_tanpa_respons">
+        <dc:Bounds x="1312" y="255" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_tiket_ditutup_di" bpmnElement="end_tiket_ditutup">
+        <dc:Bounds x="1775" y="275" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1740" y="309" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_kirim_pengingat_ke_teknisi_di" bpmnElement="t_kirim_pengingat_ke_teknisi">
+        <dc:Bounds x="1740" y="365" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_pengingat_terkirim_di" bpmnElement="end_pengingat_terkirim">
+        <dc:Bounds x="1896" y="385" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1861" y="419" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="note_timer_2_jam_bersifat_non_int_di" bpmnElement="note_timer_2_jam_bersifat_non_int">
+        <dc:Bounds x="571" y="205" width="170" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Id_4ee962df-2fe0-4103-843a-381a87604918_di" bpmnElement="Flow_Id_4ee962df-2fe0-4103-843a-381a87604918">
+        <di:waypoint x="178" y="145" />
+        <di:waypoint x="234" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_55cf0c6c-6cde-44e1-9765-76fbbff519d8_di" bpmnElement="Flow_Id_55cf0c6c-6cde-44e1-9765-76fbbff519d8">
+        <di:waypoint x="334" y="145" />
+        <di:waypoint x="390" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f0ec4bc2-c4a4-4cfc-9b22-8827e3f165a8_di" bpmnElement="Flow_f0ec4bc2-c4a4-4cfc-9b22-8827e3f165a8">
+        <di:waypoint x="490" y="145" />
+        <di:waypoint x="546" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_26da6fc1-45fd-43ad-882d-678b0e28a237_di" bpmnElement="Flow_Id_26da6fc1-45fd-43ad-882d-678b0e28a237">
+        <di:waypoint x="646" y="145" />
+        <di:waypoint x="702" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c05e253f-673b-4bad-adaf-a43f1649a23c_di" bpmnElement="Flow_c05e253f-673b-4bad-adaf-a43f1649a23c">
+        <di:waypoint x="802" y="145" />
+        <di:waypoint x="858" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_5307c19d-4a3e-4487-9bf1-98ffe5dc72bc_di" bpmnElement="Flow_Id_5307c19d-4a3e-4487-9bf1-98ffe5dc72bc">
+        <di:waypoint x="898" y="145" />
+        <di:waypoint x="954" y="145" />
+        <bpmndi:BPMNLabel><dc:Bounds x="904" y="125" width="130" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_033e8acd-61d0-4376-a3a4-63911da1ef73_di" bpmnElement="Flow_Id_033e8acd-61d0-4376-a3a4-63911da1ef73">
+        <di:waypoint x="878" y="165" />
+        <di:waypoint x="878" y="290" />
+        <di:waypoint x="954" y="290" />
+        <bpmndi:BPMNLabel><dc:Bounds x="884" y="218" width="112" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_28582623-2684-4260-8b25-defa3a4a8218_di" bpmnElement="Flow_Id_28582623-2684-4260-8b25-defa3a4a8218">
+        <di:waypoint x="984" y="145" />
+        <di:waypoint x="1040" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_a5ebb62e-68ea-44c3-b85b-3f7afb007275_di" bpmnElement="Flow_a5ebb62e-68ea-44c3-b85b-3f7afb007275">
+        <di:waypoint x="984" y="290" />
+        <di:waypoint x="1312" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_47ec2f97-9fcf-4559-9cfb-7242f0a3ebcd_di" bpmnElement="Flow_Id_47ec2f97-9fcf-4559-9cfb-7242f0a3ebcd">
+        <di:waypoint x="1412" y="290" />
+        <di:waypoint x="1775" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_6e649519-f3e0-4389-a53e-453006dcd770_di" bpmnElement="Flow_Id_6e649519-f3e0-4389-a53e-453006dcd770">
+        <di:waypoint x="1684" y="145" />
+        <di:waypoint x="1740" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_71b532db-1a71-4d9e-b89a-81b1a611026f_di" bpmnElement="Flow_Id_71b532db-1a71-4d9e-b89a-81b1a611026f">
+        <di:waypoint x="1840" y="145" />
+        <di:waypoint x="1896" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_eb013920-1e39-4df7-824e-08731c1c7d78_di" bpmnElement="Flow_eb013920-1e39-4df7-824e-08731c1c7d78">
+        <di:waypoint x="1069" y="226" />
+        <di:waypoint x="1069" y="400" />
+        <di:waypoint x="1740" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_fd37bba7-65bf-4b14-8da5-d769771ed0d0_di" bpmnElement="Flow_fd37bba7-65bf-4b14-8da5-d769771ed0d0">
+        <di:waypoint x="1840" y="400" />
+        <di:waypoint x="1896" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_e6bcb317-7387-4511-b1f6-c3ebd3352688_di" bpmnElement="Association_e6bcb317-7387-4511-b1f6-c3ebd3352688">
+        <di:waypoint x="596" y="180" />
+        <di:waypoint x="656" y="205" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
