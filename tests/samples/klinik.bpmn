@@ -1,0 +1,926 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_pool_klinik_pratama" name="Klinik Pratama" processRef="Process_pool_klinik_pratama" />
+    <bpmn:participant id="Participant_pool_bpjs" name="BPJS" />
+    <bpmn:messageFlow id="MessageFlow_Id_20640325-0621-44dd-a0ac-d7de1a256524" name="" sourceRef="t_pengecekan_status_peserta_bp" targetRef="Participant_pool_bpjs" />
+    <bpmn:messageFlow id="MessageFlow_ea59e3c5-541e-43f1-a6cb-7122d4115a33" name="" sourceRef="t_mengirim_data_pelayanan" targetRef="Participant_pool_bpjs" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_pool_klinik_pratama" name="Klinik Pratama" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_pool_klinik_pratama">
+      <bpmn:lane id="Lane_lane_sistem_klinik" name="Sistem Klinik">
+        <bpmn:flowNodeRef>t_menerima_formulir_pendaftara</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_berikan_pilihan_1_pasien_umu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_pengecekan_status_peserta_bp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_buat_nomor_antrean</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_kirim_notifikasi_nomor_antre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw_bpjs_aktif</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw_pilihan_pasien</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ev_15_menit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ev_pendaftaran_dibatalkan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw__2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menghitung_biaya_layanan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_memeriksa_jenis_pembayaran</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw_jenis_pembayaran</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mengirim_data_pelayanan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>bnd_error</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menghentikan_proses_pengirim</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menampilkan_informasi_permas</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mencatat_status_klaim_berhas</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw__4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_memperbarui_status_pelayanan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mengirim_notifikasi_pelayana</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ev_pendaftaran_dibatalkan_2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_pasien" name="Pasien">
+        <bpmn:flowNodeRef>t_mengisi_formulir_pendaftaran</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menerima_notifikasi_nomor_an</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_melakukan_check_in_di_loket</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>start_</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_melakukan_pembayaran</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menerima_obat</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_petugas_pendaftaran" name="Petugas Pendaftaran">
+        <bpmn:flowNodeRef>bnd_timer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_verifikasi_nomor_antrean_ide</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mengarahkan_pasien_ke_loket</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_lanjut_ke_ruang_pemeriksaan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw_</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_loket_bantuan" name="Loket Bantuan">
+        <bpmn:flowNodeRef>t_verifikasi_ktp_data_pendafta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_verifikasi_berhasil</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_perawat" name="Perawat">
+        <bpmn:flowNodeRef>t_memanggil_pasien_untuk_pemer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_melakukan_pemeriksaan_awal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_memeriksa_suhu_tubuh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_memeriksa_tekanan_darah</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_memeriksa_denyut_nadi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mencatat_hasil_pemeriksaan_k</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mengarahkan_pasien_ke_ruang</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>and_</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>and__2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_dokter" name="Dokter">
+        <bpmn:flowNodeRef>t_memeriksa_kondisi_pasien</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menanyakan_keluhan_pasien</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_membaca_hasil_pemeriksaan_aw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menetapkan_diagnosis_membuat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_meninjau_hasil_pemeriksaan_l</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_membuat_permintaan_melalui_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>and__3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw_perlu_lab</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>and__4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ev_pelayanan_obat_dan_administr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw__3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_laboratorium" name="Laboratorium">
+        <bpmn:flowNodeRef>t_menerima_permintaan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_memanggil_pasien</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>bnd_timer_2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mengambil_sampel_dan_melakuk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mengirim_notifikasi_keterlam</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mencatat_dan_mengirim_hasil</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>or_</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_petugas_administrasi" name="Petugas Administrasi">
+        <bpmn:flowNodeRef>t_memeriksa_data_klaim</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_memperbaiki_data_klaim</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_kasir" name="Kasir">
+        <bpmn:flowNodeRef>t_menampilkan_jumlah_tagihan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_mencatat_transaksi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_ubah_status_pembayaran_menja</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lane_apotek" name="Apotek">
+        <bpmn:flowNodeRef>and__5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menerima_resep_memeriksa_ket</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>and__6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_memanggil_pasien_dan_menyera</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_menjelaskan_aturan_dan_dosis</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ev_pelayanan_obat_dan_administr_2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:serviceTask id="t_menerima_formulir_pendaftara" name="Menerima Formulir Pendaftaran" />
+    <bpmn:serviceTask id="t_berikan_pilihan_1_pasien_umu" name="Berikan Pilihan&#10;1. Pasien Umum&#10;2. Batalkan" />
+    <bpmn:serviceTask id="t_pengecekan_status_peserta_bp" name="Pengecekan status peserta BPJS" />
+    <bpmn:serviceTask id="t_buat_nomor_antrean" name="Buat Nomor Antrean" />
+    <bpmn:serviceTask id="t_kirim_notifikasi_nomor_antre" name="Kirim notifikasi nomor antrean &amp; jadwal pelayanan" />
+    <bpmn:exclusiveGateway id="gw_bpjs_aktif" name="BPJS Aktif?" />
+    <bpmn:exclusiveGateway id="gw_pilihan_pasien" name="Pilihan pasien?" />
+    <bpmn:intermediateCatchEvent id="ev_15_menit" name="15 menit">
+      <bpmn:timerEventDefinition />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="t_mengisi_formulir_pendaftaran" name="Mengisi Formulir pendaftaran&#10;(KK, No. BPJS, Keluhan)" />
+    <bpmn:userTask id="t_menerima_notifikasi_nomor_an" name="Menerima notifikasi nomor antrean &amp; jadwal Pelayanan" />
+    <bpmn:manualTask id="t_melakukan_check_in_di_loket" name="Melakukan Check In di Loket Pendaftaran" />
+    <bpmn:startEvent id="start_" name="" />
+    <bpmn:boundaryEvent id="bnd_timer" name="" attachedToRef="t_verifikasi_nomor_antrean_ide">
+      <bpmn:timerEventDefinition />
+    </bpmn:boundaryEvent>
+    <bpmn:userTask id="t_verifikasi_nomor_antrean_ide" name="Verifikasi nomor antrean &amp; identitas pasien" />
+    <bpmn:serviceTask id="t_mengarahkan_pasien_ke_loket" name="Mengarahkan pasien ke Loket Bantuan" />
+    <bpmn:manualTask id="t_lanjut_ke_ruang_pemeriksaan" name="Lanjut ke Ruang Pemeriksaan Perawat" />
+    <bpmn:exclusiveGateway id="gw_" name="" />
+    <bpmn:manualTask id="t_verifikasi_ktp_data_pendafta" name="Verifikasi KTP &amp; Data Pendaftaran secara manual" />
+    <bpmn:manualTask id="t_verifikasi_berhasil" name="Verifikasi Berhasil" />
+    <bpmn:manualTask id="t_memanggil_pasien_untuk_pemer" name="Memanggil Pasien untuk pemeriksaan" />
+    <bpmn:manualTask id="t_melakukan_pemeriksaan_awal" name="Melakukan pemeriksaan awal" />
+    <bpmn:manualTask id="t_memeriksa_suhu_tubuh" name="Memeriksa suhu tubuh" />
+    <bpmn:manualTask id="t_memeriksa_tekanan_darah" name="Memeriksa tekanan darah" />
+    <bpmn:manualTask id="t_memeriksa_denyut_nadi" name="Memeriksa denyut nadi" />
+    <bpmn:userTask id="t_mencatat_hasil_pemeriksaan_k" name="Mencatat hasil pemeriksaan ke Sistem Klinik" />
+    <bpmn:manualTask id="t_mengarahkan_pasien_ke_ruang" name="Mengarahkan Pasien ke ruang Dokter" />
+    <bpmn:parallelGateway id="and_" name="" />
+    <bpmn:parallelGateway id="and__2" name="" />
+    <bpmn:manualTask id="t_memeriksa_kondisi_pasien" name="Memeriksa kondisi pasien" />
+    <bpmn:manualTask id="t_menanyakan_keluhan_pasien" name="Menanyakan keluhan pasien" />
+    <bpmn:userTask id="t_membaca_hasil_pemeriksaan_aw" name="Membaca hasil pemeriksaan awal" />
+    <bpmn:userTask id="t_menetapkan_diagnosis_membuat" name="Menetapkan diagnosis &amp; membuat resep obat" />
+    <bpmn:userTask id="t_meninjau_hasil_pemeriksaan_l" name="Meninjau hasil pemeriksaan laboratorium" />
+    <bpmn:userTask id="t_membuat_permintaan_melalui_s" name="Membuat Permintaan melalui sistem" />
+    <bpmn:parallelGateway id="and__3" name="" />
+    <bpmn:exclusiveGateway id="gw_perlu_lab" name="Perlu Lab?" />
+    <bpmn:parallelGateway id="and__4" name="" />
+    <bpmn:intermediateThrowEvent id="ev_pelayanan_obat_dan_administr" name="Pelayanan Obat dan Administrasi">
+      <bpmn:linkEventDefinition name="Pelayanan Obat dan Administrasi" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateThrowEvent id="ev_pendaftaran_dibatalkan" name="Pendaftaran Dibatalkan">
+      <bpmn:linkEventDefinition name="Pendaftaran Dibatalkan" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="t_menerima_permintaan" name="Menerima permintaan" />
+    <bpmn:manualTask id="t_memanggil_pasien" name="Memanggil pasien" />
+    <bpmn:boundaryEvent id="bnd_timer_2" name="" attachedToRef="t_mengambil_sampel_dan_melakuk">
+      <bpmn:timerEventDefinition />
+    </bpmn:boundaryEvent>
+    <bpmn:manualTask id="t_mengambil_sampel_dan_melakuk" name="Mengambil Sampel dan melakukan pemeriksaan" />
+    <bpmn:serviceTask id="t_mengirim_notifikasi_keterlam" name="Mengirim notifikasi keterlambatan ke dokter (sekali)" />
+    <bpmn:userTask id="t_mencatat_dan_mengirim_hasil" name="Mencatat dan mengirim hasil ke dokter" />
+    <bpmn:inclusiveGateway id="or_" name="" />
+    <bpmn:exclusiveGateway id="gw__2" name="" />
+    <bpmn:exclusiveGateway id="gw__3" name="" />
+    <bpmn:parallelGateway id="and__5" name="" />
+    <bpmn:manualTask id="t_menerima_resep_memeriksa_ket" name="Menerima resep, memeriksa ketersediaan &amp; menyiapkan obat" />
+    <bpmn:serviceTask id="t_menghitung_biaya_layanan" name="Menghitung biaya layanan" />
+    <bpmn:serviceTask id="t_memeriksa_jenis_pembayaran" name="Memeriksa jenis pembayaran" />
+    <bpmn:exclusiveGateway id="gw_jenis_pembayaran" name="Jenis pembayaran?" />
+    <bpmn:sendTask id="t_mengirim_data_pelayanan" name="Mengirim data pelayanan" />
+    <bpmn:userTask id="t_menampilkan_jumlah_tagihan" name="Menampilkan jumlah tagihan" />
+    <bpmn:boundaryEvent id="bnd_error" name="" attachedToRef="t_mengirim_data_pelayanan">
+      <bpmn:errorEventDefinition />
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="t_menghentikan_proses_pengirim" name="Menghentikan proses pengiriman klaim" />
+    <bpmn:serviceTask id="t_menampilkan_informasi_permas" name="Menampilkan informasi permasalahan" />
+    <bpmn:userTask id="t_memeriksa_data_klaim" name="Memeriksa data klaim" />
+    <bpmn:manualTask id="t_melakukan_pembayaran" name="Melakukan pembayaran" />
+    <bpmn:userTask id="t_mencatat_transaksi" name="Mencatat transaksi" />
+    <bpmn:userTask id="t_ubah_status_pembayaran_menja" name="ubah status pembayaran menjadi lunas" />
+    <bpmn:userTask id="t_memperbaiki_data_klaim" name="Memperbaiki data klaim" />
+    <bpmn:serviceTask id="t_mencatat_status_klaim_berhas" name="Mencatat status klaim berhasil dikirim" />
+    <bpmn:exclusiveGateway id="gw__4" name="" />
+    <bpmn:parallelGateway id="and__6" name="" />
+    <bpmn:manualTask id="t_memanggil_pasien_dan_menyera" name="Memanggil Pasien dan menyerahkan obat" />
+    <bpmn:manualTask id="t_menjelaskan_aturan_dan_dosis" name="Menjelaskan aturan dan dosis obat" />
+    <bpmn:manualTask id="t_menerima_obat" name="Menerima obat" />
+    <bpmn:serviceTask id="t_memperbarui_status_pelayanan" name="Memperbarui status pelayanan" />
+    <bpmn:serviceTask id="t_mengirim_notifikasi_pelayana" name="Mengirim notifikasi pelayanan selesai" />
+    <bpmn:endEvent id="end_" name="" />
+    <bpmn:intermediateCatchEvent id="ev_pelayanan_obat_dan_administr_2" name="Pelayanan Obat dan Administrasi">
+      <bpmn:linkEventDefinition name="Pelayanan Obat dan Administrasi" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="ev_pendaftaran_dibatalkan_2" name="Pendaftaran Dibatalkan">
+      <bpmn:linkEventDefinition name="Pendaftaran Dibatalkan" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_c2551c23-9bfb-4631-a799-7284e1de45d9" name="" sourceRef="t_menerima_formulir_pendaftara" targetRef="t_pengecekan_status_peserta_bp" />
+    <bpmn:sequenceFlow id="Flow_Id_994672f6-a666-4ef2-8e5f-9a1d8b463d34" name="" sourceRef="t_berikan_pilihan_1_pasien_umu" targetRef="gw_pilihan_pasien" />
+    <bpmn:sequenceFlow id="Flow_Id_9352636b-2d59-48c4-b528-a683a86a9827" name="" sourceRef="t_pengecekan_status_peserta_bp" targetRef="gw_bpjs_aktif" />
+    <bpmn:sequenceFlow id="Flow_Id_95713025-24c2-4e28-a1a6-7327242ae86d" name="" sourceRef="t_buat_nomor_antrean" targetRef="ev_15_menit" />
+    <bpmn:sequenceFlow id="Flow_Id_7add2c06-b21d-42ae-b5c8-ca8fdd2bf829" name="" sourceRef="t_kirim_notifikasi_nomor_antre" targetRef="t_menerima_notifikasi_nomor_an" />
+    <bpmn:sequenceFlow id="Flow_Id_943f8da2-be44-48d0-9098-34f9182b0ecc" name="iya" sourceRef="gw_bpjs_aktif" targetRef="gw__2" />
+    <bpmn:sequenceFlow id="Flow_Id_3f7e1f9e-973a-4094-9df7-86c216d216e8" name="tidak" sourceRef="gw_bpjs_aktif" targetRef="t_berikan_pilihan_1_pasien_umu" />
+    <bpmn:sequenceFlow id="Flow_Id_17550334-a1b1-4885-b10f-a39607218fc2" name="umum" sourceRef="gw_pilihan_pasien" targetRef="gw__2" />
+    <bpmn:sequenceFlow id="Flow_Id_051585fa-cb61-4603-9da1-1e22b4c88f17" name="" sourceRef="ev_15_menit" targetRef="t_kirim_notifikasi_nomor_antre" />
+    <bpmn:sequenceFlow id="Flow_bb6b5abd-db1a-4d4d-ac60-10f7aeec73c8" name="" sourceRef="t_mengisi_formulir_pendaftaran" targetRef="t_menerima_formulir_pendaftara" />
+    <bpmn:sequenceFlow id="Flow_d1ac5430-87a5-44aa-b633-10b8669c5f5c" name="" sourceRef="t_menerima_notifikasi_nomor_an" targetRef="t_melakukan_check_in_di_loket" />
+    <bpmn:sequenceFlow id="Flow_Id_1ae4d60e-d475-4bef-ba27-7bbb697ecd8d" name="" sourceRef="t_melakukan_check_in_di_loket" targetRef="t_verifikasi_nomor_antrean_ide" />
+    <bpmn:sequenceFlow id="Flow_Id_1c9dedc9-2449-4ee9-a86d-1098055a58f7" name="" sourceRef="start_" targetRef="t_mengisi_formulir_pendaftaran" />
+    <bpmn:sequenceFlow id="Flow_ce3dfa03-cee3-4bd3-8f3c-f3f9ca80eb3e" name="10 menit" sourceRef="bnd_timer" targetRef="t_mengarahkan_pasien_ke_loket" />
+    <bpmn:sequenceFlow id="Flow_Id_3761034c-9a8e-4098-b897-a2bdedeb102c" name="" sourceRef="t_verifikasi_nomor_antrean_ide" targetRef="t_lanjut_ke_ruang_pemeriksaan" />
+    <bpmn:sequenceFlow id="Flow_Id_553dc2d1-3da7-46d5-a44b-bc0e4ef729e1" name="" sourceRef="t_mengarahkan_pasien_ke_loket" targetRef="t_verifikasi_ktp_data_pendafta" />
+    <bpmn:sequenceFlow id="Flow_Id_1a402107-1fbb-457e-8a9e-77a002ab9609" name="" sourceRef="t_lanjut_ke_ruang_pemeriksaan" targetRef="gw_" />
+    <bpmn:sequenceFlow id="Flow_Id_01cc1c69-ceea-426a-8bf4-bae9d417f0da" name="" sourceRef="gw_" targetRef="t_memanggil_pasien_untuk_pemer" />
+    <bpmn:sequenceFlow id="Flow_c27d47b0-0624-4d58-a69e-a0f31f34b764" name="" sourceRef="t_verifikasi_berhasil" targetRef="gw_" />
+    <bpmn:sequenceFlow id="Flow_d75b1a0f-fea3-4cb7-84a1-36664b462856" name="" sourceRef="t_verifikasi_ktp_data_pendafta" targetRef="t_verifikasi_berhasil" />
+    <bpmn:sequenceFlow id="Flow_d360a36c-41ce-45d4-9d3c-388029c47c5f" name="" sourceRef="t_memanggil_pasien_untuk_pemer" targetRef="t_melakukan_pemeriksaan_awal" />
+    <bpmn:sequenceFlow id="Flow_dd6c1059-06b6-4926-9e51-9c71ada85098" name="" sourceRef="t_melakukan_pemeriksaan_awal" targetRef="and_" />
+    <bpmn:sequenceFlow id="Flow_bcedabcf-0bac-41db-bec6-1eb5b3312adb" name="" sourceRef="t_memeriksa_suhu_tubuh" targetRef="and__2" />
+    <bpmn:sequenceFlow id="Flow_dcd3013c-a9af-474f-b327-124d42e28e3e" name="" sourceRef="t_memeriksa_tekanan_darah" targetRef="and__2" />
+    <bpmn:sequenceFlow id="Flow_b9ee5777-dddd-476e-9659-9bb5e7d40240" name="" sourceRef="t_memeriksa_denyut_nadi" targetRef="and__2" />
+    <bpmn:sequenceFlow id="Flow_Id_504aa43a-ceaa-49f6-a5ee-94a580aa234b" name="" sourceRef="t_mencatat_hasil_pemeriksaan_k" targetRef="t_mengarahkan_pasien_ke_ruang" />
+    <bpmn:sequenceFlow id="Flow_Id_71978206-b9b5-4f9f-835c-c1099051bb42" name="" sourceRef="t_mengarahkan_pasien_ke_ruang" targetRef="and__3" />
+    <bpmn:sequenceFlow id="Flow_Id_7b578f45-f5c8-4152-b009-6fd98ded44a5" name="" sourceRef="and_" targetRef="t_memeriksa_tekanan_darah" />
+    <bpmn:sequenceFlow id="Flow_Id_637f76c1-2c8d-4211-9bb1-ae5dab8b2128" name="" sourceRef="and_" targetRef="t_memeriksa_denyut_nadi" />
+    <bpmn:sequenceFlow id="Flow_Id_17c07cde-d1b1-43d5-8879-05cebc9f11a1" name="" sourceRef="and_" targetRef="t_memeriksa_suhu_tubuh" />
+    <bpmn:sequenceFlow id="Flow_Id_10ae3800-1fa3-4afc-bc5e-7935e8a448ce" name="" sourceRef="and__2" targetRef="t_mencatat_hasil_pemeriksaan_k" />
+    <bpmn:sequenceFlow id="Flow_Id_27cc607b-8698-4cde-8517-9f4c37e77238" name="" sourceRef="t_memeriksa_kondisi_pasien" targetRef="and__4" />
+    <bpmn:sequenceFlow id="Flow_Id_11110889-36f9-4fc5-9591-4e1dbbae9e6c" name="" sourceRef="t_menanyakan_keluhan_pasien" targetRef="and__4" />
+    <bpmn:sequenceFlow id="Flow_bec4afb9-b6c8-4b7b-8898-5855902a8be4" name="" sourceRef="t_membaca_hasil_pemeriksaan_aw" targetRef="and__4" />
+    <bpmn:sequenceFlow id="Flow_e35513ed-028f-48f9-8fd0-b17dfc801b7b" name="" sourceRef="t_menetapkan_diagnosis_membuat" targetRef="ev_pelayanan_obat_dan_administr" />
+    <bpmn:sequenceFlow id="Flow_Id_9bd6502b-7842-44c4-bc54-552c8c434756" name="" sourceRef="t_membuat_permintaan_melalui_s" targetRef="t_menerima_permintaan" />
+    <bpmn:sequenceFlow id="Flow_Id_70cec7f8-7c04-4937-b7f2-6f2a0056a30a" name="" sourceRef="and__3" targetRef="t_memeriksa_kondisi_pasien" />
+    <bpmn:sequenceFlow id="Flow_Id_509d856f-7cfd-4d7d-9762-dfcad5afffdb" name="" sourceRef="and__3" targetRef="t_menanyakan_keluhan_pasien" />
+    <bpmn:sequenceFlow id="Flow_Id_7e24a9ff-ed13-4559-9037-2253120d08e3" name="" sourceRef="and__3" targetRef="t_membaca_hasil_pemeriksaan_aw" />
+    <bpmn:sequenceFlow id="Flow_Id_30d7a8d1-7883-4a42-b1b5-b6b9fd867e76" name="tidak" sourceRef="gw_perlu_lab" targetRef="gw__3" />
+    <bpmn:sequenceFlow id="Flow_c444ef86-8b23-4691-b3dc-4843cc72e3a2" name="iya" sourceRef="gw_perlu_lab" targetRef="t_membuat_permintaan_melalui_s" />
+    <bpmn:sequenceFlow id="Flow_Id_3347e545-8f00-4c90-b9bb-f2c67bf469dd" name="" sourceRef="and__4" targetRef="gw_perlu_lab" />
+    <bpmn:sequenceFlow id="Flow_c0bb15e1-9a41-4737-9ecc-28c53882a84f" name="" sourceRef="or_" targetRef="t_meninjau_hasil_pemeriksaan_l" />
+    <bpmn:sequenceFlow id="Flow_Id_30d925cb-86de-40a6-a30c-5643a5cc32bc" name="" sourceRef="t_meninjau_hasil_pemeriksaan_l" targetRef="gw__3" />
+    <bpmn:sequenceFlow id="Flow_Id_6a055c42-1a21-4877-a591-04cf1d9cfba0" name="" sourceRef="t_menerima_permintaan" targetRef="t_memanggil_pasien" />
+    <bpmn:sequenceFlow id="Flow_Id_414ea1e2-01a6-4072-9531-ef0d5ef7e77d" name="" sourceRef="t_memanggil_pasien" targetRef="t_mengambil_sampel_dan_melakuk" />
+    <bpmn:sequenceFlow id="Flow_Id_0611a9de-6ef9-4b2c-aad9-f1b782742463" name="30 menit" sourceRef="bnd_timer_2" targetRef="t_mengirim_notifikasi_keterlam" />
+    <bpmn:sequenceFlow id="Flow_f0897166-a8fe-4a73-93ab-63921cc3fb47" name="" sourceRef="t_mengambil_sampel_dan_melakuk" targetRef="t_mencatat_dan_mengirim_hasil" />
+    <bpmn:sequenceFlow id="Flow_Id_3e12465a-62a9-4e1c-b94e-722538ea7bfe" name="" sourceRef="t_mengirim_notifikasi_keterlam" targetRef="or_" />
+    <bpmn:sequenceFlow id="Flow_d17d4ce5-1e85-45ee-b157-d0850aa16842" name="" sourceRef="t_mencatat_dan_mengirim_hasil" targetRef="or_" />
+    <bpmn:sequenceFlow id="Flow_Id_38b0f581-4618-4f13-91e1-edc8adafc41b" name="" sourceRef="gw__2" targetRef="t_buat_nomor_antrean" />
+    <bpmn:sequenceFlow id="Flow_Id_5a639041-880c-40a0-8022-8ce02acfe70f" name="batal" sourceRef="gw_pilihan_pasien" targetRef="ev_pendaftaran_dibatalkan" />
+    <bpmn:sequenceFlow id="Flow_Id_77dcfeca-f834-4e7b-b644-ebbc7daa5992" name="" sourceRef="gw__3" targetRef="t_menetapkan_diagnosis_membuat" />
+    <bpmn:sequenceFlow id="Flow_Id_8891e3a3-88e5-4b0a-97a3-346a41d42aa1" name="" sourceRef="ev_pelayanan_obat_dan_administr_2" targetRef="and__5" />
+    <bpmn:sequenceFlow id="Flow_Id_7c6c7f92-e10b-43b8-a8a4-23c278745474" name="" sourceRef="and__5" targetRef="t_menerima_resep_memeriksa_ket" />
+    <bpmn:sequenceFlow id="Flow_Id_0c42ddfc-b07b-44a3-8fce-c6bfe680d40d" name="" sourceRef="and__5" targetRef="t_menghitung_biaya_layanan" />
+    <bpmn:sequenceFlow id="Flow_ba7e5763-1277-4baa-8146-f563a2c03ffc" name="" sourceRef="t_menghitung_biaya_layanan" targetRef="t_memeriksa_jenis_pembayaran" />
+    <bpmn:sequenceFlow id="Flow_ee889612-c405-423a-9b8c-9b7549a5dd4e" name="" sourceRef="t_memeriksa_jenis_pembayaran" targetRef="gw_jenis_pembayaran" />
+    <bpmn:sequenceFlow id="Flow_Id_9b84334d-5240-42c1-823f-ac9e1d1f7139" name="BPJS" sourceRef="gw_jenis_pembayaran" targetRef="t_mengirim_data_pelayanan" />
+    <bpmn:sequenceFlow id="Flow_eb3358fb-bb41-4c5d-984c-a924e9dfe82a" name="umum" sourceRef="gw_jenis_pembayaran" targetRef="t_menampilkan_jumlah_tagihan" />
+    <bpmn:sequenceFlow id="Flow_Id_23c83964-9102-4b99-8041-c0713f4ececc" name="" sourceRef="bnd_error" targetRef="t_menghentikan_proses_pengirim" />
+    <bpmn:sequenceFlow id="Flow_Id_194a304b-a4f4-44ca-9846-04dd0d20a7a6" name="" sourceRef="t_menghentikan_proses_pengirim" targetRef="t_menampilkan_informasi_permas" />
+    <bpmn:sequenceFlow id="Flow_Id_8459e6ca-7eb2-4d80-9135-fa026fc0bfa8" name="" sourceRef="t_menampilkan_informasi_permas" targetRef="t_memeriksa_data_klaim" />
+    <bpmn:sequenceFlow id="Flow_Id_50ed8f09-38a6-4363-a812-057d8727e953" name="" sourceRef="t_menampilkan_jumlah_tagihan" targetRef="t_melakukan_pembayaran" />
+    <bpmn:sequenceFlow id="Flow_c0d61daa-00a0-4951-9f31-90035ee46b6d" name="" sourceRef="t_melakukan_pembayaran" targetRef="t_mencatat_transaksi" />
+    <bpmn:sequenceFlow id="Flow_cf9b3d9b-aad5-4221-86a4-f872cdeb94e5" name="" sourceRef="t_mencatat_transaksi" targetRef="t_ubah_status_pembayaran_menja" />
+    <bpmn:sequenceFlow id="Flow_b4dc88a6-3713-4762-825c-dc9be4c8eff5" name="" sourceRef="t_memeriksa_data_klaim" targetRef="t_memperbaiki_data_klaim" />
+    <bpmn:sequenceFlow id="Flow_abdad550-adaa-46a5-a518-1e1fa711c6fe" name="" sourceRef="t_memperbaiki_data_klaim" targetRef="t_mengirim_data_pelayanan" />
+    <bpmn:sequenceFlow id="Flow_Id_33a1aa12-9009-468f-8e15-9ce3aee68b03" name="" sourceRef="t_mencatat_status_klaim_berhas" targetRef="gw__4" />
+    <bpmn:sequenceFlow id="Flow_Id_65b41295-2fb3-4c0c-a1d3-6e2c0e94db08" name="" sourceRef="t_mengirim_data_pelayanan" targetRef="t_mencatat_status_klaim_berhas" />
+    <bpmn:sequenceFlow id="Flow_Id_8b5a533e-dbba-442b-9fe3-190ecf876c56" name="" sourceRef="t_ubah_status_pembayaran_menja" targetRef="gw__4" />
+    <bpmn:sequenceFlow id="Flow_Id_77b79766-657a-4093-93b8-49392fe863e8" name="" sourceRef="t_menerima_resep_memeriksa_ket" targetRef="and__6" />
+    <bpmn:sequenceFlow id="Flow_Id_3d4251c6-a52c-47bd-a2a1-a903604c041c" name="" sourceRef="gw__4" targetRef="and__6" />
+    <bpmn:sequenceFlow id="Flow_Id_504b72f8-16ed-4fe3-9640-d520f3f177f8" name="" sourceRef="and__6" targetRef="t_memanggil_pasien_dan_menyera" />
+    <bpmn:sequenceFlow id="Flow_c5eb3940-17ee-4597-860c-13a6ebaa0eeb" name="" sourceRef="t_memanggil_pasien_dan_menyera" targetRef="t_menjelaskan_aturan_dan_dosis" />
+    <bpmn:sequenceFlow id="Flow_b1905215-30de-4f0e-ba6d-25839bd33a50" name="" sourceRef="t_menjelaskan_aturan_dan_dosis" targetRef="t_menerima_obat" />
+    <bpmn:sequenceFlow id="Flow_dac15d74-8e61-4a75-9312-3eadc8fb12d3" name="" sourceRef="t_menerima_obat" targetRef="t_memperbarui_status_pelayanan" />
+    <bpmn:sequenceFlow id="Flow_Id_482eaab4-6088-4309-b0fe-5decc44e17d0" name="" sourceRef="t_memperbarui_status_pelayanan" targetRef="t_mengirim_notifikasi_pelayana" />
+    <bpmn:sequenceFlow id="Flow_Id_09cc6be7-d4ef-491c-add5-5d9818d56ab3" name="" sourceRef="t_mengirim_notifikasi_pelayana" targetRef="end_" />
+    <bpmn:sequenceFlow id="Flow_Id_10a0c425-260c-411f-84f2-8c953dc947cf" name="" sourceRef="ev_pendaftaran_dibatalkan_2" targetRef="end_" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_pool_klinik_pratama_di" bpmnElement="Participant_pool_klinik_pratama" isHorizontal="true">
+        <dc:Bounds x="30" y="150" width="7676" height="2370" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_sistem_klinik_di" bpmnElement="Lane_lane_sistem_klinik" isHorizontal="true">
+        <dc:Bounds x="60" y="150" width="7646" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_pasien_di" bpmnElement="Lane_lane_pasien" isHorizontal="true">
+        <dc:Bounds x="60" y="420" width="7646" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_petugas_pendaftaran_di" bpmnElement="Lane_lane_petugas_pendaftaran" isHorizontal="true">
+        <dc:Bounds x="60" y="580" width="7646" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_loket_bantuan_di" bpmnElement="Lane_lane_loket_bantuan" isHorizontal="true">
+        <dc:Bounds x="60" y="850" width="7646" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_perawat_di" bpmnElement="Lane_lane_perawat" isHorizontal="true">
+        <dc:Bounds x="60" y="1010" width="7646" height="380" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_dokter_di" bpmnElement="Lane_lane_dokter" isHorizontal="true">
+        <dc:Bounds x="60" y="1390" width="7646" height="380" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_laboratorium_di" bpmnElement="Lane_lane_laboratorium" isHorizontal="true">
+        <dc:Bounds x="60" y="1770" width="7646" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_petugas_administrasi_di" bpmnElement="Lane_lane_petugas_administrasi" isHorizontal="true">
+        <dc:Bounds x="60" y="2040" width="7646" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_kasir_di" bpmnElement="Lane_lane_kasir" isHorizontal="true">
+        <dc:Bounds x="60" y="2200" width="7646" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_lane_apotek_di" bpmnElement="Lane_lane_apotek" isHorizontal="true">
+        <dc:Bounds x="60" y="2360" width="7646" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_pool_bpjs_di" bpmnElement="Participant_pool_bpjs" isHorizontal="true">
+        <dc:Bounds x="30" y="30" width="7676" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menerima_formulir_pendaftara_di" bpmnElement="t_menerima_formulir_pendaftara">
+        <dc:Bounds x="390" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_berikan_pilihan_1_pasien_umu_di" bpmnElement="t_berikan_pilihan_1_pasien_umu">
+        <dc:Bounds x="798" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_pengecekan_status_peserta_bp_di" bpmnElement="t_pengecekan_status_peserta_bp">
+        <dc:Bounds x="546" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_buat_nomor_antrean_di" bpmnElement="t_buat_nomor_antrean">
+        <dc:Bounds x="1146" y="305" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_kirim_notifikasi_nomor_antre_di" bpmnElement="t_kirim_notifikasi_nomor_antre">
+        <dc:Bounds x="1388" y="305" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_bpjs_aktif_di" bpmnElement="gw_bpjs_aktif">
+        <dc:Bounds x="702" y="210" width="40" height="40" />
+        <bpmndi:BPMNLabel><dc:Bounds x="744" y="180" width="100" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_pilihan_pasien_di" bpmnElement="gw_pilihan_pasien">
+        <dc:Bounds x="954" y="210" width="40" height="40" />
+        <bpmndi:BPMNLabel><dc:Bounds x="996" y="180" width="100" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev_15_menit_di" bpmnElement="ev_15_menit">
+        <dc:Bounds x="1302" y="325" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1267" y="359" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mengisi_formulir_pendaftaran_di" bpmnElement="t_mengisi_formulir_pendaftaran">
+        <dc:Bounds x="234" y="465" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menerima_notifikasi_nomor_an_di" bpmnElement="t_menerima_notifikasi_nomor_an">
+        <dc:Bounds x="1544" y="465" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_melakukan_check_in_di_loket_di" bpmnElement="t_melakukan_check_in_di_loket">
+        <dc:Bounds x="1700" y="465" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start__di" bpmnElement="start_">
+        <dc:Bounds x="148" y="485" width="30" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bnd_timer_di" bpmnElement="bnd_timer">
+        <dc:Bounds x="1874" y="684" width="22" height="22" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_verifikasi_nomor_antrean_ide_di" bpmnElement="t_verifikasi_nomor_antrean_ide">
+        <dc:Bounds x="1856" y="625" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mengarahkan_pasien_ke_loket_di" bpmnElement="t_mengarahkan_pasien_ke_loket">
+        <dc:Bounds x="2012" y="735" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_lanjut_ke_ruang_pemeriksaan_di" bpmnElement="t_lanjut_ke_ruang_pemeriksaan">
+        <dc:Bounds x="2012" y="625" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw__di" bpmnElement="gw_">
+        <dc:Bounds x="2480" y="640" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_verifikasi_ktp_data_pendafta_di" bpmnElement="t_verifikasi_ktp_data_pendafta">
+        <dc:Bounds x="2168" y="895" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_verifikasi_berhasil_di" bpmnElement="t_verifikasi_berhasil">
+        <dc:Bounds x="2324" y="895" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memanggil_pasien_untuk_pemer_di" bpmnElement="t_memanggil_pasien_untuk_pemer">
+        <dc:Bounds x="2576" y="1165" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_melakukan_pemeriksaan_awal_di" bpmnElement="t_melakukan_pemeriksaan_awal">
+        <dc:Bounds x="2732" y="1165" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memeriksa_suhu_tubuh_di" bpmnElement="t_memeriksa_suhu_tubuh">
+        <dc:Bounds x="2984" y="1165" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memeriksa_tekanan_darah_di" bpmnElement="t_memeriksa_tekanan_darah">
+        <dc:Bounds x="2984" y="1275" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memeriksa_denyut_nadi_di" bpmnElement="t_memeriksa_denyut_nadi">
+        <dc:Bounds x="2984" y="1055" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mencatat_hasil_pemeriksaan_k_di" bpmnElement="t_mencatat_hasil_pemeriksaan_k">
+        <dc:Bounds x="3236" y="1165" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mengarahkan_pasien_ke_ruang_di" bpmnElement="t_mengarahkan_pasien_ke_ruang">
+        <dc:Bounds x="3392" y="1165" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and__di" bpmnElement="and_">
+        <dc:Bounds x="2888" y="1180" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and__2_di" bpmnElement="and__2">
+        <dc:Bounds x="3140" y="1180" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memeriksa_kondisi_pasien_di" bpmnElement="t_memeriksa_kondisi_pasien">
+        <dc:Bounds x="3644" y="1545" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menanyakan_keluhan_pasien_di" bpmnElement="t_menanyakan_keluhan_pasien">
+        <dc:Bounds x="3644" y="1655" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_membaca_hasil_pemeriksaan_aw_di" bpmnElement="t_membaca_hasil_pemeriksaan_aw">
+        <dc:Bounds x="3644" y="1435" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menetapkan_diagnosis_membuat_di" bpmnElement="t_menetapkan_diagnosis_membuat">
+        <dc:Bounds x="5120" y="1655" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_meninjau_hasil_pemeriksaan_l_di" bpmnElement="t_meninjau_hasil_pemeriksaan_l">
+        <dc:Bounds x="4868" y="1545" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_membuat_permintaan_melalui_s_di" bpmnElement="t_membuat_permintaan_melalui_s">
+        <dc:Bounds x="3992" y="1545" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and__3_di" bpmnElement="and__3">
+        <dc:Bounds x="3548" y="1560" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_perlu_lab_di" bpmnElement="gw_perlu_lab">
+        <dc:Bounds x="3896" y="1560" width="40" height="40" />
+        <bpmndi:BPMNLabel><dc:Bounds x="3938" y="1530" width="100" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and__4_di" bpmnElement="and__4">
+        <dc:Bounds x="3800" y="1560" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev_pelayanan_obat_dan_administr_di" bpmnElement="ev_pelayanan_obat_dan_administr">
+        <dc:Bounds x="5276" y="1675" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="5241" y="1709" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev_pendaftaran_dibatalkan_di" bpmnElement="ev_pendaftaran_dibatalkan">
+        <dc:Bounds x="1055" y="215" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1020" y="249" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menerima_permintaan_di" bpmnElement="t_menerima_permintaan">
+        <dc:Bounds x="4148" y="1815" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memanggil_pasien_di" bpmnElement="t_memanggil_pasien">
+        <dc:Bounds x="4304" y="1815" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bnd_timer_2_di" bpmnElement="bnd_timer_2">
+        <dc:Bounds x="4478" y="1874" width="22" height="22" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mengambil_sampel_dan_melakuk_di" bpmnElement="t_mengambil_sampel_dan_melakuk">
+        <dc:Bounds x="4460" y="1815" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mengirim_notifikasi_keterlam_di" bpmnElement="t_mengirim_notifikasi_keterlam">
+        <dc:Bounds x="4616" y="1925" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mencatat_dan_mengirim_hasil_di" bpmnElement="t_mencatat_dan_mengirim_hasil">
+        <dc:Bounds x="4616" y="1815" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="or__di" bpmnElement="or_">
+        <dc:Bounds x="4772" y="1940" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw__2_di" bpmnElement="gw__2">
+        <dc:Bounds x="1050" y="320" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw__3_di" bpmnElement="gw__3">
+        <dc:Bounds x="5024" y="1670" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and__5_di" bpmnElement="and__5">
+        <dc:Bounds x="5448" y="2420" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menerima_resep_memeriksa_ket_di" bpmnElement="t_menerima_resep_memeriksa_ket">
+        <dc:Bounds x="5544" y="2405" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menghitung_biaya_layanan_di" bpmnElement="t_menghitung_biaya_layanan">
+        <dc:Bounds x="5544" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memeriksa_jenis_pembayaran_di" bpmnElement="t_memeriksa_jenis_pembayaran">
+        <dc:Bounds x="5700" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_jenis_pembayaran_di" bpmnElement="gw_jenis_pembayaran">
+        <dc:Bounds x="5856" y="210" width="40" height="40" />
+        <bpmndi:BPMNLabel><dc:Bounds x="5898" y="180" width="100" height="30" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mengirim_data_pelayanan_di" bpmnElement="t_mengirim_data_pelayanan">
+        <dc:Bounds x="5952" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menampilkan_jumlah_tagihan_di" bpmnElement="t_menampilkan_jumlah_tagihan">
+        <dc:Bounds x="5952" y="2245" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bnd_error_di" bpmnElement="bnd_error">
+        <dc:Bounds x="5970" y="254" width="22" height="22" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menghentikan_proses_pengirim_di" bpmnElement="t_menghentikan_proses_pengirim">
+        <dc:Bounds x="6108" y="305" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menampilkan_informasi_permas_di" bpmnElement="t_menampilkan_informasi_permas">
+        <dc:Bounds x="6264" y="305" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memeriksa_data_klaim_di" bpmnElement="t_memeriksa_data_klaim">
+        <dc:Bounds x="6420" y="2085" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_melakukan_pembayaran_di" bpmnElement="t_melakukan_pembayaran">
+        <dc:Bounds x="6108" y="465" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mencatat_transaksi_di" bpmnElement="t_mencatat_transaksi">
+        <dc:Bounds x="6264" y="2245" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_ubah_status_pembayaran_menja_di" bpmnElement="t_ubah_status_pembayaran_menja">
+        <dc:Bounds x="6420" y="2245" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memperbaiki_data_klaim_di" bpmnElement="t_memperbaiki_data_klaim">
+        <dc:Bounds x="6576" y="2085" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mencatat_status_klaim_berhas_di" bpmnElement="t_mencatat_status_klaim_berhas">
+        <dc:Bounds x="6108" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw__4_di" bpmnElement="gw__4">
+        <dc:Bounds x="6606" y="210" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and__6_di" bpmnElement="and__6">
+        <dc:Bounds x="6732" y="2420" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memanggil_pasien_dan_menyera_di" bpmnElement="t_memanggil_pasien_dan_menyera">
+        <dc:Bounds x="6828" y="2405" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menjelaskan_aturan_dan_dosis_di" bpmnElement="t_menjelaskan_aturan_dan_dosis">
+        <dc:Bounds x="6984" y="2405" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_menerima_obat_di" bpmnElement="t_menerima_obat">
+        <dc:Bounds x="7140" y="465" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_memperbarui_status_pelayanan_di" bpmnElement="t_memperbarui_status_pelayanan">
+        <dc:Bounds x="7296" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_mengirim_notifikasi_pelayana_di" bpmnElement="t_mengirim_notifikasi_pelayana">
+        <dc:Bounds x="7452" y="195" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end__di" bpmnElement="end_">
+        <dc:Bounds x="7608" y="215" width="30" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev_pelayanan_obat_dan_administr_2_di" bpmnElement="ev_pelayanan_obat_dan_administr_2">
+        <dc:Bounds x="5362" y="2425" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="5327" y="2459" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev_pendaftaran_dibatalkan_2_di" bpmnElement="ev_pendaftaran_dibatalkan_2">
+        <dc:Bounds x="1181" y="215" width="30" height="30" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1146" y="249" width="100" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_c2551c23-9bfb-4631-a799-7284e1de45d9_di" bpmnElement="Flow_c2551c23-9bfb-4631-a799-7284e1de45d9">
+        <di:waypoint x="490" y="230" />
+        <di:waypoint x="546" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_994672f6-a666-4ef2-8e5f-9a1d8b463d34_di" bpmnElement="Flow_Id_994672f6-a666-4ef2-8e5f-9a1d8b463d34">
+        <di:waypoint x="898" y="230" />
+        <di:waypoint x="954" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_9352636b-2d59-48c4-b528-a683a86a9827_di" bpmnElement="Flow_Id_9352636b-2d59-48c4-b528-a683a86a9827">
+        <di:waypoint x="646" y="230" />
+        <di:waypoint x="702" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_95713025-24c2-4e28-a1a6-7327242ae86d_di" bpmnElement="Flow_Id_95713025-24c2-4e28-a1a6-7327242ae86d">
+        <di:waypoint x="1246" y="340" />
+        <di:waypoint x="1302" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_7add2c06-b21d-42ae-b5c8-ca8fdd2bf829_di" bpmnElement="Flow_Id_7add2c06-b21d-42ae-b5c8-ca8fdd2bf829">
+        <di:waypoint x="1488" y="340" />
+        <di:waypoint x="1594" y="340" />
+        <di:waypoint x="1594" y="465" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_943f8da2-be44-48d0-9098-34f9182b0ecc_di" bpmnElement="Flow_Id_943f8da2-be44-48d0-9098-34f9182b0ecc">
+        <di:waypoint x="722" y="250" />
+        <di:waypoint x="722" y="340" />
+        <di:waypoint x="1050" y="340" />
+        <bpmndi:BPMNLabel><dc:Bounds x="728" y="286" width="30" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_3f7e1f9e-973a-4094-9df7-86c216d216e8_di" bpmnElement="Flow_Id_3f7e1f9e-973a-4094-9df7-86c216d216e8">
+        <di:waypoint x="742" y="230" />
+        <di:waypoint x="798" y="230" />
+        <bpmndi:BPMNLabel><dc:Bounds x="748" y="210" width="40" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_17550334-a1b1-4885-b10f-a39607218fc2_di" bpmnElement="Flow_Id_17550334-a1b1-4885-b10f-a39607218fc2">
+        <di:waypoint x="974" y="250" />
+        <di:waypoint x="974" y="340" />
+        <di:waypoint x="1050" y="340" />
+        <bpmndi:BPMNLabel><dc:Bounds x="980" y="286" width="34" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_051585fa-cb61-4603-9da1-1e22b4c88f17_di" bpmnElement="Flow_Id_051585fa-cb61-4603-9da1-1e22b4c88f17">
+        <di:waypoint x="1332" y="340" />
+        <di:waypoint x="1388" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_bb6b5abd-db1a-4d4d-ac60-10f7aeec73c8_di" bpmnElement="Flow_bb6b5abd-db1a-4d4d-ac60-10f7aeec73c8">
+        <di:waypoint x="334" y="500" />
+        <di:waypoint x="440" y="500" />
+        <di:waypoint x="440" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_d1ac5430-87a5-44aa-b633-10b8669c5f5c_di" bpmnElement="Flow_d1ac5430-87a5-44aa-b633-10b8669c5f5c">
+        <di:waypoint x="1644" y="500" />
+        <di:waypoint x="1700" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_1ae4d60e-d475-4bef-ba27-7bbb697ecd8d_di" bpmnElement="Flow_Id_1ae4d60e-d475-4bef-ba27-7bbb697ecd8d">
+        <di:waypoint x="1800" y="500" />
+        <di:waypoint x="1906" y="500" />
+        <di:waypoint x="1906" y="625" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_1c9dedc9-2449-4ee9-a86d-1098055a58f7_di" bpmnElement="Flow_Id_1c9dedc9-2449-4ee9-a86d-1098055a58f7">
+        <di:waypoint x="178" y="500" />
+        <di:waypoint x="234" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ce3dfa03-cee3-4bd3-8f3c-f3f9ca80eb3e_di" bpmnElement="Flow_ce3dfa03-cee3-4bd3-8f3c-f3f9ca80eb3e">
+        <di:waypoint x="1885" y="706" />
+        <di:waypoint x="1885" y="770" />
+        <di:waypoint x="2012" y="770" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1891" y="729" width="58" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_3761034c-9a8e-4098-b897-a2bdedeb102c_di" bpmnElement="Flow_Id_3761034c-9a8e-4098-b897-a2bdedeb102c">
+        <di:waypoint x="1956" y="660" />
+        <di:waypoint x="2012" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_553dc2d1-3da7-46d5-a44b-bc0e4ef729e1_di" bpmnElement="Flow_Id_553dc2d1-3da7-46d5-a44b-bc0e4ef729e1">
+        <di:waypoint x="2112" y="770" />
+        <di:waypoint x="2218" y="770" />
+        <di:waypoint x="2218" y="895" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_1a402107-1fbb-457e-8a9e-77a002ab9609_di" bpmnElement="Flow_Id_1a402107-1fbb-457e-8a9e-77a002ab9609">
+        <di:waypoint x="2112" y="660" />
+        <di:waypoint x="2480" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_01cc1c69-ceea-426a-8bf4-bae9d417f0da_di" bpmnElement="Flow_Id_01cc1c69-ceea-426a-8bf4-bae9d417f0da">
+        <di:waypoint x="2520" y="660" />
+        <di:waypoint x="2626" y="660" />
+        <di:waypoint x="2626" y="1165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c27d47b0-0624-4d58-a69e-a0f31f34b764_di" bpmnElement="Flow_c27d47b0-0624-4d58-a69e-a0f31f34b764">
+        <di:waypoint x="2424" y="930" />
+        <di:waypoint x="2500" y="930" />
+        <di:waypoint x="2500" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_d75b1a0f-fea3-4cb7-84a1-36664b462856_di" bpmnElement="Flow_d75b1a0f-fea3-4cb7-84a1-36664b462856">
+        <di:waypoint x="2268" y="930" />
+        <di:waypoint x="2324" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_d360a36c-41ce-45d4-9d3c-388029c47c5f_di" bpmnElement="Flow_d360a36c-41ce-45d4-9d3c-388029c47c5f">
+        <di:waypoint x="2676" y="1200" />
+        <di:waypoint x="2732" y="1200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_dd6c1059-06b6-4926-9e51-9c71ada85098_di" bpmnElement="Flow_dd6c1059-06b6-4926-9e51-9c71ada85098">
+        <di:waypoint x="2832" y="1200" />
+        <di:waypoint x="2888" y="1200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_bcedabcf-0bac-41db-bec6-1eb5b3312adb_di" bpmnElement="Flow_bcedabcf-0bac-41db-bec6-1eb5b3312adb">
+        <di:waypoint x="3084" y="1200" />
+        <di:waypoint x="3140" y="1200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_dcd3013c-a9af-474f-b327-124d42e28e3e_di" bpmnElement="Flow_dcd3013c-a9af-474f-b327-124d42e28e3e">
+        <di:waypoint x="3084" y="1310" />
+        <di:waypoint x="3160" y="1310" />
+        <di:waypoint x="3160" y="1220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b9ee5777-dddd-476e-9659-9bb5e7d40240_di" bpmnElement="Flow_b9ee5777-dddd-476e-9659-9bb5e7d40240">
+        <di:waypoint x="3084" y="1090" />
+        <di:waypoint x="3160" y="1090" />
+        <di:waypoint x="3160" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_504aa43a-ceaa-49f6-a5ee-94a580aa234b_di" bpmnElement="Flow_Id_504aa43a-ceaa-49f6-a5ee-94a580aa234b">
+        <di:waypoint x="3336" y="1200" />
+        <di:waypoint x="3392" y="1200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_71978206-b9b5-4f9f-835c-c1099051bb42_di" bpmnElement="Flow_Id_71978206-b9b5-4f9f-835c-c1099051bb42">
+        <di:waypoint x="3442" y="1235" />
+        <di:waypoint x="3442" y="1580" />
+        <di:waypoint x="3548" y="1580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_7b578f45-f5c8-4152-b009-6fd98ded44a5_di" bpmnElement="Flow_Id_7b578f45-f5c8-4152-b009-6fd98ded44a5">
+        <di:waypoint x="2908" y="1220" />
+        <di:waypoint x="2908" y="1310" />
+        <di:waypoint x="2984" y="1310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_637f76c1-2c8d-4211-9bb1-ae5dab8b2128_di" bpmnElement="Flow_Id_637f76c1-2c8d-4211-9bb1-ae5dab8b2128">
+        <di:waypoint x="2908" y="1180" />
+        <di:waypoint x="2908" y="1090" />
+        <di:waypoint x="2984" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_17c07cde-d1b1-43d5-8879-05cebc9f11a1_di" bpmnElement="Flow_Id_17c07cde-d1b1-43d5-8879-05cebc9f11a1">
+        <di:waypoint x="2928" y="1200" />
+        <di:waypoint x="2984" y="1200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_10ae3800-1fa3-4afc-bc5e-7935e8a448ce_di" bpmnElement="Flow_Id_10ae3800-1fa3-4afc-bc5e-7935e8a448ce">
+        <di:waypoint x="3180" y="1200" />
+        <di:waypoint x="3236" y="1200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_27cc607b-8698-4cde-8517-9f4c37e77238_di" bpmnElement="Flow_Id_27cc607b-8698-4cde-8517-9f4c37e77238">
+        <di:waypoint x="3744" y="1580" />
+        <di:waypoint x="3800" y="1580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_11110889-36f9-4fc5-9591-4e1dbbae9e6c_di" bpmnElement="Flow_Id_11110889-36f9-4fc5-9591-4e1dbbae9e6c">
+        <di:waypoint x="3744" y="1690" />
+        <di:waypoint x="3820" y="1690" />
+        <di:waypoint x="3820" y="1600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_bec4afb9-b6c8-4b7b-8898-5855902a8be4_di" bpmnElement="Flow_bec4afb9-b6c8-4b7b-8898-5855902a8be4">
+        <di:waypoint x="3744" y="1470" />
+        <di:waypoint x="3820" y="1470" />
+        <di:waypoint x="3820" y="1560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_e35513ed-028f-48f9-8fd0-b17dfc801b7b_di" bpmnElement="Flow_e35513ed-028f-48f9-8fd0-b17dfc801b7b">
+        <di:waypoint x="5220" y="1690" />
+        <di:waypoint x="5276" y="1690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_9bd6502b-7842-44c4-bc54-552c8c434756_di" bpmnElement="Flow_Id_9bd6502b-7842-44c4-bc54-552c8c434756">
+        <di:waypoint x="4092" y="1580" />
+        <di:waypoint x="4198" y="1580" />
+        <di:waypoint x="4198" y="1815" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_70cec7f8-7c04-4937-b7f2-6f2a0056a30a_di" bpmnElement="Flow_Id_70cec7f8-7c04-4937-b7f2-6f2a0056a30a">
+        <di:waypoint x="3588" y="1580" />
+        <di:waypoint x="3644" y="1580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_509d856f-7cfd-4d7d-9762-dfcad5afffdb_di" bpmnElement="Flow_Id_509d856f-7cfd-4d7d-9762-dfcad5afffdb">
+        <di:waypoint x="3568" y="1600" />
+        <di:waypoint x="3568" y="1690" />
+        <di:waypoint x="3644" y="1690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_7e24a9ff-ed13-4559-9037-2253120d08e3_di" bpmnElement="Flow_Id_7e24a9ff-ed13-4559-9037-2253120d08e3">
+        <di:waypoint x="3568" y="1560" />
+        <di:waypoint x="3568" y="1470" />
+        <di:waypoint x="3644" y="1470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_30d7a8d1-7883-4a42-b1b5-b6b9fd867e76_di" bpmnElement="Flow_Id_30d7a8d1-7883-4a42-b1b5-b6b9fd867e76">
+        <di:waypoint x="3916" y="1560" />
+        <di:waypoint x="3916" y="1525" />
+        <di:waypoint x="5044" y="1525" />
+        <di:waypoint x="5044" y="1670" />
+        <bpmndi:BPMNLabel><dc:Bounds x="3922" y="1534" width="40" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c444ef86-8b23-4691-b3dc-4843cc72e3a2_di" bpmnElement="Flow_c444ef86-8b23-4691-b3dc-4843cc72e3a2">
+        <di:waypoint x="3936" y="1580" />
+        <di:waypoint x="3992" y="1580" />
+        <bpmndi:BPMNLabel><dc:Bounds x="3942" y="1560" width="30" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_3347e545-8f00-4c90-b9bb-f2c67bf469dd_di" bpmnElement="Flow_Id_3347e545-8f00-4c90-b9bb-f2c67bf469dd">
+        <di:waypoint x="3840" y="1580" />
+        <di:waypoint x="3896" y="1580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c0bb15e1-9a41-4737-9ecc-28c53882a84f_di" bpmnElement="Flow_c0bb15e1-9a41-4737-9ecc-28c53882a84f">
+        <di:waypoint x="4812" y="1960" />
+        <di:waypoint x="4918" y="1960" />
+        <di:waypoint x="4918" y="1615" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_30d925cb-86de-40a6-a30c-5643a5cc32bc_di" bpmnElement="Flow_Id_30d925cb-86de-40a6-a30c-5643a5cc32bc">
+        <di:waypoint x="4968" y="1580" />
+        <di:waypoint x="5044" y="1580" />
+        <di:waypoint x="5044" y="1670" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_6a055c42-1a21-4877-a591-04cf1d9cfba0_di" bpmnElement="Flow_Id_6a055c42-1a21-4877-a591-04cf1d9cfba0">
+        <di:waypoint x="4248" y="1850" />
+        <di:waypoint x="4304" y="1850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_414ea1e2-01a6-4072-9531-ef0d5ef7e77d_di" bpmnElement="Flow_Id_414ea1e2-01a6-4072-9531-ef0d5ef7e77d">
+        <di:waypoint x="4404" y="1850" />
+        <di:waypoint x="4460" y="1850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_0611a9de-6ef9-4b2c-aad9-f1b782742463_di" bpmnElement="Flow_Id_0611a9de-6ef9-4b2c-aad9-f1b782742463">
+        <di:waypoint x="4489" y="1896" />
+        <di:waypoint x="4489" y="1960" />
+        <di:waypoint x="4616" y="1960" />
+        <bpmndi:BPMNLabel><dc:Bounds x="4495" y="1919" width="58" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_f0897166-a8fe-4a73-93ab-63921cc3fb47_di" bpmnElement="Flow_f0897166-a8fe-4a73-93ab-63921cc3fb47">
+        <di:waypoint x="4560" y="1850" />
+        <di:waypoint x="4616" y="1850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_3e12465a-62a9-4e1c-b94e-722538ea7bfe_di" bpmnElement="Flow_Id_3e12465a-62a9-4e1c-b94e-722538ea7bfe">
+        <di:waypoint x="4716" y="1960" />
+        <di:waypoint x="4772" y="1960" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_d17d4ce5-1e85-45ee-b157-d0850aa16842_di" bpmnElement="Flow_d17d4ce5-1e85-45ee-b157-d0850aa16842">
+        <di:waypoint x="4716" y="1850" />
+        <di:waypoint x="4792" y="1850" />
+        <di:waypoint x="4792" y="1940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_38b0f581-4618-4f13-91e1-edc8adafc41b_di" bpmnElement="Flow_Id_38b0f581-4618-4f13-91e1-edc8adafc41b">
+        <di:waypoint x="1090" y="340" />
+        <di:waypoint x="1146" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_5a639041-880c-40a0-8022-8ce02acfe70f_di" bpmnElement="Flow_Id_5a639041-880c-40a0-8022-8ce02acfe70f">
+        <di:waypoint x="994" y="230" />
+        <di:waypoint x="1055" y="230" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1000" y="210" width="40" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_77dcfeca-f834-4e7b-b644-ebbc7daa5992_di" bpmnElement="Flow_Id_77dcfeca-f834-4e7b-b644-ebbc7daa5992">
+        <di:waypoint x="5064" y="1690" />
+        <di:waypoint x="5120" y="1690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_8891e3a3-88e5-4b0a-97a3-346a41d42aa1_di" bpmnElement="Flow_Id_8891e3a3-88e5-4b0a-97a3-346a41d42aa1">
+        <di:waypoint x="5392" y="2440" />
+        <di:waypoint x="5448" y="2440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_7c6c7f92-e10b-43b8-a8a4-23c278745474_di" bpmnElement="Flow_Id_7c6c7f92-e10b-43b8-a8a4-23c278745474">
+        <di:waypoint x="5488" y="2440" />
+        <di:waypoint x="5544" y="2440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_0c42ddfc-b07b-44a3-8fce-c6bfe680d40d_di" bpmnElement="Flow_Id_0c42ddfc-b07b-44a3-8fce-c6bfe680d40d">
+        <di:waypoint x="5468" y="2420" />
+        <di:waypoint x="5468" y="230" />
+        <di:waypoint x="5544" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ba7e5763-1277-4baa-8146-f563a2c03ffc_di" bpmnElement="Flow_ba7e5763-1277-4baa-8146-f563a2c03ffc">
+        <di:waypoint x="5644" y="230" />
+        <di:waypoint x="5700" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ee889612-c405-423a-9b8c-9b7549a5dd4e_di" bpmnElement="Flow_ee889612-c405-423a-9b8c-9b7549a5dd4e">
+        <di:waypoint x="5800" y="230" />
+        <di:waypoint x="5856" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_9b84334d-5240-42c1-823f-ac9e1d1f7139_di" bpmnElement="Flow_Id_9b84334d-5240-42c1-823f-ac9e1d1f7139">
+        <di:waypoint x="5896" y="230" />
+        <di:waypoint x="5952" y="230" />
+        <bpmndi:BPMNLabel><dc:Bounds x="5902" y="210" width="34" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_eb3358fb-bb41-4c5d-984c-a924e9dfe82a_di" bpmnElement="Flow_eb3358fb-bb41-4c5d-984c-a924e9dfe82a">
+        <di:waypoint x="5876" y="250" />
+        <di:waypoint x="5876" y="2280" />
+        <di:waypoint x="5952" y="2280" />
+        <bpmndi:BPMNLabel><dc:Bounds x="5882" y="1256" width="34" height="18" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_23c83964-9102-4b99-8041-c0713f4ececc_di" bpmnElement="Flow_Id_23c83964-9102-4b99-8041-c0713f4ececc">
+        <di:waypoint x="5981" y="276" />
+        <di:waypoint x="5981" y="340" />
+        <di:waypoint x="6108" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_194a304b-a4f4-44ca-9846-04dd0d20a7a6_di" bpmnElement="Flow_Id_194a304b-a4f4-44ca-9846-04dd0d20a7a6">
+        <di:waypoint x="6208" y="340" />
+        <di:waypoint x="6264" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_8459e6ca-7eb2-4d80-9135-fa026fc0bfa8_di" bpmnElement="Flow_Id_8459e6ca-7eb2-4d80-9135-fa026fc0bfa8">
+        <di:waypoint x="6364" y="340" />
+        <di:waypoint x="6470" y="340" />
+        <di:waypoint x="6470" y="2085" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_50ed8f09-38a6-4363-a812-057d8727e953_di" bpmnElement="Flow_Id_50ed8f09-38a6-4363-a812-057d8727e953">
+        <di:waypoint x="6052" y="2280" />
+        <di:waypoint x="6158" y="2280" />
+        <di:waypoint x="6158" y="535" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c0d61daa-00a0-4951-9f31-90035ee46b6d_di" bpmnElement="Flow_c0d61daa-00a0-4951-9f31-90035ee46b6d">
+        <di:waypoint x="6208" y="500" />
+        <di:waypoint x="6314" y="500" />
+        <di:waypoint x="6314" y="2245" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_cf9b3d9b-aad5-4221-86a4-f872cdeb94e5_di" bpmnElement="Flow_cf9b3d9b-aad5-4221-86a4-f872cdeb94e5">
+        <di:waypoint x="6364" y="2280" />
+        <di:waypoint x="6420" y="2280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b4dc88a6-3713-4762-825c-dc9be4c8eff5_di" bpmnElement="Flow_b4dc88a6-3713-4762-825c-dc9be4c8eff5">
+        <di:waypoint x="6520" y="2120" />
+        <di:waypoint x="6576" y="2120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_abdad550-adaa-46a5-a518-1e1fa711c6fe_di" bpmnElement="Flow_abdad550-adaa-46a5-a518-1e1fa711c6fe">
+        <di:waypoint x="6626" y="2085" />
+        <di:waypoint x="6626" y="285" />
+        <di:waypoint x="6002" y="285" />
+        <di:waypoint x="6002" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_33a1aa12-9009-468f-8e15-9ce3aee68b03_di" bpmnElement="Flow_Id_33a1aa12-9009-468f-8e15-9ce3aee68b03">
+        <di:waypoint x="6208" y="230" />
+        <di:waypoint x="6606" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_65b41295-2fb3-4c0c-a1d3-6e2c0e94db08_di" bpmnElement="Flow_Id_65b41295-2fb3-4c0c-a1d3-6e2c0e94db08">
+        <di:waypoint x="6052" y="230" />
+        <di:waypoint x="6108" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_8b5a533e-dbba-442b-9fe3-190ecf876c56_di" bpmnElement="Flow_Id_8b5a533e-dbba-442b-9fe3-190ecf876c56">
+        <di:waypoint x="6520" y="2280" />
+        <di:waypoint x="6566" y="2280" />
+        <di:waypoint x="6566" y="230" />
+        <di:waypoint x="6606" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_77b79766-657a-4093-93b8-49392fe863e8_di" bpmnElement="Flow_Id_77b79766-657a-4093-93b8-49392fe863e8">
+        <di:waypoint x="5644" y="2440" />
+        <di:waypoint x="6732" y="2440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_3d4251c6-a52c-47bd-a2a1-a903604c041c_di" bpmnElement="Flow_Id_3d4251c6-a52c-47bd-a2a1-a903604c041c">
+        <di:waypoint x="6646" y="230" />
+        <di:waypoint x="6752" y="230" />
+        <di:waypoint x="6752" y="2420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_504b72f8-16ed-4fe3-9640-d520f3f177f8_di" bpmnElement="Flow_Id_504b72f8-16ed-4fe3-9640-d520f3f177f8">
+        <di:waypoint x="6772" y="2440" />
+        <di:waypoint x="6828" y="2440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_c5eb3940-17ee-4597-860c-13a6ebaa0eeb_di" bpmnElement="Flow_c5eb3940-17ee-4597-860c-13a6ebaa0eeb">
+        <di:waypoint x="6928" y="2440" />
+        <di:waypoint x="6984" y="2440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b1905215-30de-4f0e-ba6d-25839bd33a50_di" bpmnElement="Flow_b1905215-30de-4f0e-ba6d-25839bd33a50">
+        <di:waypoint x="7084" y="2440" />
+        <di:waypoint x="7190" y="2440" />
+        <di:waypoint x="7190" y="535" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_dac15d74-8e61-4a75-9312-3eadc8fb12d3_di" bpmnElement="Flow_dac15d74-8e61-4a75-9312-3eadc8fb12d3">
+        <di:waypoint x="7240" y="500" />
+        <di:waypoint x="7346" y="500" />
+        <di:waypoint x="7346" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_482eaab4-6088-4309-b0fe-5decc44e17d0_di" bpmnElement="Flow_Id_482eaab4-6088-4309-b0fe-5decc44e17d0">
+        <di:waypoint x="7396" y="230" />
+        <di:waypoint x="7452" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_09cc6be7-d4ef-491c-add5-5d9818d56ab3_di" bpmnElement="Flow_Id_09cc6be7-d4ef-491c-add5-5d9818d56ab3">
+        <di:waypoint x="7552" y="230" />
+        <di:waypoint x="7608" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Id_10a0c425-260c-411f-84f2-8c953dc947cf_di" bpmnElement="Flow_Id_10a0c425-260c-411f-84f2-8c953dc947cf">
+        <di:waypoint x="1196" y="215" />
+        <di:waypoint x="1196" y="175" />
+        <di:waypoint x="7623" y="175" />
+        <di:waypoint x="7623" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_Id_20640325-0621-44dd-a0ac-d7de1a256524_di" bpmnElement="MessageFlow_Id_20640325-0621-44dd-a0ac-d7de1a256524">
+        <di:waypoint x="596" y="195" />
+        <di:waypoint x="596" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_ea59e3c5-541e-43f1-a6cb-7122d4115a33_di" bpmnElement="MessageFlow_ea59e3c5-541e-43f1-a6cb-7122d4115a33">
+        <di:waypoint x="6002" y="195" />
+        <di:waypoint x="6002" y="90" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
