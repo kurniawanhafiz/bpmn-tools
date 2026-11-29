@@ -1,0 +1,851 @@
+{
+ "name": "Klinik Pratama",
+ "options": {
+  "single_start_end": true,
+  "lane_order": "best"
+ },
+ "pools": [
+  {
+   "id": "pool_klinik_pratama",
+   "name": "Klinik Pratama",
+   "lanes": [
+    {
+     "id": "lane_sistem_klinik",
+     "name": "Sistem Klinik"
+    },
+    {
+     "id": "lane_pasien",
+     "name": "Pasien"
+    },
+    {
+     "id": "lane_petugas_pendaftaran",
+     "name": "Petugas Pendaftaran"
+    },
+    {
+     "id": "lane_loket_bantuan",
+     "name": "Loket Bantuan"
+    },
+    {
+     "id": "lane_perawat",
+     "name": "Perawat"
+    },
+    {
+     "id": "lane_dokter",
+     "name": "Dokter"
+    },
+    {
+     "id": "lane_laboratorium",
+     "name": "Laboratorium"
+    },
+    {
+     "id": "lane_petugas_administrasi",
+     "name": "Petugas Administrasi"
+    },
+    {
+     "id": "lane_kasir",
+     "name": "Kasir"
+    },
+    {
+     "id": "lane_apotek",
+     "name": "Apotek"
+    }
+   ]
+  },
+  {
+   "id": "pool_bpjs",
+   "name": "BPJS",
+   "blackbox": true,
+   "position": "top"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "t_menerima_formulir_pendaftara",
+   "type": "serviceTask",
+   "name": "Menerima Formulir Pendaftaran",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_berikan_pilihan_1_pasien_umu",
+   "type": "serviceTask",
+   "name": "Berikan Pilihan\n1. Pasien Umum\n2. Batalkan",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_pengecekan_status_peserta_bp",
+   "type": "serviceTask",
+   "name": "Pengecekan status peserta BPJS",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_buat_nomor_antrean",
+   "type": "serviceTask",
+   "name": "Buat Nomor Antrean",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_kirim_notifikasi_nomor_antre",
+   "type": "serviceTask",
+   "name": "Kirim notifikasi nomor antrean & jadwal pelayanan",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "gw_bpjs_aktif",
+   "type": "exclusiveGateway",
+   "name": "BPJS Aktif?",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "gw_pilihan_pasien",
+   "type": "exclusiveGateway",
+   "name": "Pilihan pasien?",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "ev_15_menit",
+   "type": "intermediateCatchEvent",
+   "trigger": "timer",
+   "name": "15 menit",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_mengisi_formulir_pendaftaran",
+   "type": "userTask",
+   "name": "Mengisi Formulir pendaftaran\n(KK, No. BPJS, Keluhan)",
+   "lane": "lane_pasien"
+  },
+  {
+   "id": "t_menerima_notifikasi_nomor_an",
+   "type": "userTask",
+   "name": "Menerima notifikasi nomor antrean & jadwal Pelayanan",
+   "lane": "lane_pasien"
+  },
+  {
+   "id": "t_melakukan_check_in_di_loket",
+   "type": "manualTask",
+   "name": "Melakukan Check In di Loket Pendaftaran",
+   "lane": "lane_pasien"
+  },
+  {
+   "id": "start_",
+   "type": "startEvent",
+   "lane": "lane_pasien"
+  },
+  {
+   "id": "bnd_timer",
+   "type": "boundaryEvent",
+   "trigger": "timer",
+   "lane": "lane_petugas_pendaftaran",
+   "attachedTo": "t_verifikasi_nomor_antrean_ide",
+   "interrupting": true
+  },
+  {
+   "id": "t_verifikasi_nomor_antrean_ide",
+   "type": "userTask",
+   "name": "Verifikasi nomor antrean & identitas pasien",
+   "lane": "lane_petugas_pendaftaran"
+  },
+  {
+   "id": "t_mengarahkan_pasien_ke_loket",
+   "type": "serviceTask",
+   "name": "Mengarahkan pasien ke Loket Bantuan",
+   "lane": "lane_petugas_pendaftaran"
+  },
+  {
+   "id": "t_lanjut_ke_ruang_pemeriksaan",
+   "type": "manualTask",
+   "name": "Lanjut ke Ruang Pemeriksaan Perawat",
+   "lane": "lane_petugas_pendaftaran"
+  },
+  {
+   "id": "gw_",
+   "type": "exclusiveGateway",
+   "lane": "lane_petugas_pendaftaran"
+  },
+  {
+   "id": "t_verifikasi_ktp_data_pendafta",
+   "type": "manualTask",
+   "name": "Verifikasi KTP & Data Pendaftaran secara manual",
+   "lane": "lane_loket_bantuan"
+  },
+  {
+   "id": "t_verifikasi_berhasil",
+   "type": "manualTask",
+   "name": "Verifikasi Berhasil",
+   "lane": "lane_loket_bantuan"
+  },
+  {
+   "id": "t_memanggil_pasien_untuk_pemer",
+   "type": "manualTask",
+   "name": "Memanggil Pasien untuk pemeriksaan",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "t_melakukan_pemeriksaan_awal",
+   "type": "manualTask",
+   "name": "Melakukan pemeriksaan awal",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "t_memeriksa_suhu_tubuh",
+   "type": "manualTask",
+   "name": "Memeriksa suhu tubuh",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "t_memeriksa_tekanan_darah",
+   "type": "manualTask",
+   "name": "Memeriksa tekanan darah",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "t_memeriksa_denyut_nadi",
+   "type": "manualTask",
+   "name": "Memeriksa denyut nadi",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "t_mencatat_hasil_pemeriksaan_k",
+   "type": "userTask",
+   "name": "Mencatat hasil pemeriksaan ke Sistem Klinik",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "t_mengarahkan_pasien_ke_ruang",
+   "type": "manualTask",
+   "name": "Mengarahkan Pasien ke ruang Dokter",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "and_",
+   "type": "parallelGateway",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "and__2",
+   "type": "parallelGateway",
+   "lane": "lane_perawat"
+  },
+  {
+   "id": "t_memeriksa_kondisi_pasien",
+   "type": "manualTask",
+   "name": "Memeriksa kondisi pasien",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "t_menanyakan_keluhan_pasien",
+   "type": "manualTask",
+   "name": "Menanyakan keluhan pasien",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "t_membaca_hasil_pemeriksaan_aw",
+   "type": "userTask",
+   "name": "Membaca hasil pemeriksaan awal",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "t_menetapkan_diagnosis_membuat",
+   "type": "userTask",
+   "name": "Menetapkan diagnosis & membuat resep obat",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "t_meninjau_hasil_pemeriksaan_l",
+   "type": "userTask",
+   "name": "Meninjau hasil pemeriksaan laboratorium",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "t_membuat_permintaan_melalui_s",
+   "type": "userTask",
+   "name": "Membuat Permintaan melalui sistem",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "and__3",
+   "type": "parallelGateway",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "gw_perlu_lab",
+   "type": "exclusiveGateway",
+   "name": "Perlu Lab?",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "and__4",
+   "type": "parallelGateway",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "ev_pelayanan_obat_dan_administr",
+   "type": "intermediateThrowEvent",
+   "trigger": "link",
+   "name": "Pelayanan Obat dan Administrasi",
+   "lane": "lane_dokter",
+   "link": "Pelayanan Obat dan Administrasi"
+  },
+  {
+   "id": "ev_pendaftaran_dibatalkan",
+   "type": "intermediateThrowEvent",
+   "trigger": "link",
+   "name": "Pendaftaran Dibatalkan",
+   "lane": "lane_sistem_klinik",
+   "link": "Pendaftaran Dibatalkan"
+  },
+  {
+   "id": "t_menerima_permintaan",
+   "type": "userTask",
+   "name": "Menerima permintaan",
+   "lane": "lane_laboratorium"
+  },
+  {
+   "id": "t_memanggil_pasien",
+   "type": "manualTask",
+   "name": "Memanggil pasien",
+   "lane": "lane_laboratorium"
+  },
+  {
+   "id": "bnd_timer_2",
+   "type": "boundaryEvent",
+   "trigger": "timer",
+   "lane": "lane_laboratorium",
+   "attachedTo": "t_mengambil_sampel_dan_melakuk",
+   "interrupting": true
+  },
+  {
+   "id": "t_mengambil_sampel_dan_melakuk",
+   "type": "manualTask",
+   "name": "Mengambil Sampel dan melakukan pemeriksaan",
+   "lane": "lane_laboratorium"
+  },
+  {
+   "id": "t_mengirim_notifikasi_keterlam",
+   "type": "serviceTask",
+   "name": "Mengirim notifikasi keterlambatan ke dokter (sekali)",
+   "lane": "lane_laboratorium"
+  },
+  {
+   "id": "t_mencatat_dan_mengirim_hasil",
+   "type": "userTask",
+   "name": "Mencatat dan mengirim hasil ke dokter",
+   "lane": "lane_laboratorium"
+  },
+  {
+   "id": "or_",
+   "type": "inclusiveGateway",
+   "lane": "lane_laboratorium"
+  },
+  {
+   "id": "gw__2",
+   "type": "exclusiveGateway",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "gw__3",
+   "type": "exclusiveGateway",
+   "lane": "lane_dokter"
+  },
+  {
+   "id": "and__5",
+   "type": "parallelGateway",
+   "lane": "lane_apotek"
+  },
+  {
+   "id": "t_menerima_resep_memeriksa_ket",
+   "type": "manualTask",
+   "name": "Menerima resep, memeriksa ketersediaan & menyiapkan obat",
+   "lane": "lane_apotek"
+  },
+  {
+   "id": "t_menghitung_biaya_layanan",
+   "type": "serviceTask",
+   "name": "Menghitung biaya layanan",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_memeriksa_jenis_pembayaran",
+   "type": "serviceTask",
+   "name": "Memeriksa jenis pembayaran",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "gw_jenis_pembayaran",
+   "type": "exclusiveGateway",
+   "name": "Jenis pembayaran?",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_mengirim_data_pelayanan",
+   "type": "sendTask",
+   "name": "Mengirim data pelayanan",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_menampilkan_jumlah_tagihan",
+   "type": "userTask",
+   "name": "Menampilkan jumlah tagihan",
+   "lane": "lane_kasir"
+  },
+  {
+   "id": "bnd_error",
+   "type": "boundaryEvent",
+   "trigger": "error",
+   "lane": "lane_sistem_klinik",
+   "attachedTo": "t_mengirim_data_pelayanan",
+   "interrupting": true
+  },
+  {
+   "id": "t_menghentikan_proses_pengirim",
+   "type": "serviceTask",
+   "name": "Menghentikan proses pengiriman klaim",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_menampilkan_informasi_permas",
+   "type": "serviceTask",
+   "name": "Menampilkan informasi permasalahan",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_memeriksa_data_klaim",
+   "type": "userTask",
+   "name": "Memeriksa data klaim",
+   "lane": "lane_petugas_administrasi"
+  },
+  {
+   "id": "t_melakukan_pembayaran",
+   "type": "manualTask",
+   "name": "Melakukan pembayaran",
+   "lane": "lane_pasien"
+  },
+  {
+   "id": "t_mencatat_transaksi",
+   "type": "userTask",
+   "name": "Mencatat transaksi",
+   "lane": "lane_kasir"
+  },
+  {
+   "id": "t_ubah_status_pembayaran_menja",
+   "type": "userTask",
+   "name": "ubah status pembayaran menjadi lunas",
+   "lane": "lane_kasir"
+  },
+  {
+   "id": "t_memperbaiki_data_klaim",
+   "type": "userTask",
+   "name": "Memperbaiki data klaim",
+   "lane": "lane_petugas_administrasi"
+  },
+  {
+   "id": "t_mencatat_status_klaim_berhas",
+   "type": "serviceTask",
+   "name": "Mencatat status klaim berhasil dikirim",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "gw__4",
+   "type": "exclusiveGateway",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "and__6",
+   "type": "parallelGateway",
+   "lane": "lane_apotek"
+  },
+  {
+   "id": "t_memanggil_pasien_dan_menyera",
+   "type": "manualTask",
+   "name": "Memanggil Pasien dan menyerahkan obat",
+   "lane": "lane_apotek"
+  },
+  {
+   "id": "t_menjelaskan_aturan_dan_dosis",
+   "type": "manualTask",
+   "name": "Menjelaskan aturan dan dosis obat",
+   "lane": "lane_apotek"
+  },
+  {
+   "id": "t_menerima_obat",
+   "type": "manualTask",
+   "name": "Menerima obat",
+   "lane": "lane_pasien"
+  },
+  {
+   "id": "t_memperbarui_status_pelayanan",
+   "type": "serviceTask",
+   "name": "Memperbarui status pelayanan",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "t_mengirim_notifikasi_pelayana",
+   "type": "serviceTask",
+   "name": "Mengirim notifikasi pelayanan selesai",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "end_",
+   "type": "endEvent",
+   "lane": "lane_sistem_klinik"
+  },
+  {
+   "id": "ev_pelayanan_obat_dan_administr_2",
+   "type": "intermediateCatchEvent",
+   "trigger": "link",
+   "name": "Pelayanan Obat dan Administrasi",
+   "lane": "lane_apotek",
+   "link": "Pelayanan Obat dan Administrasi"
+  },
+  {
+   "id": "ev_pendaftaran_dibatalkan_2",
+   "type": "intermediateCatchEvent",
+   "trigger": "link",
+   "name": "Pendaftaran Dibatalkan",
+   "lane": "lane_sistem_klinik",
+   "link": "Pendaftaran Dibatalkan"
+  }
+ ],
+ "flows": [
+  {
+   "from": "t_menerima_formulir_pendaftara",
+   "to": "t_pengecekan_status_peserta_bp"
+  },
+  {
+   "from": "t_berikan_pilihan_1_pasien_umu",
+   "to": "gw_pilihan_pasien"
+  },
+  {
+   "from": "t_pengecekan_status_peserta_bp",
+   "to": "gw_bpjs_aktif"
+  },
+  {
+   "from": "t_buat_nomor_antrean",
+   "to": "ev_15_menit"
+  },
+  {
+   "from": "t_kirim_notifikasi_nomor_antre",
+   "to": "t_menerima_notifikasi_nomor_an"
+  },
+  {
+   "from": "gw_bpjs_aktif",
+   "to": "gw__2",
+   "label": "iya"
+  },
+  {
+   "from": "gw_bpjs_aktif",
+   "to": "t_berikan_pilihan_1_pasien_umu",
+   "label": "tidak"
+  },
+  {
+   "from": "gw_pilihan_pasien",
+   "to": "gw__2",
+   "label": "umum"
+  },
+  {
+   "from": "ev_15_menit",
+   "to": "t_kirim_notifikasi_nomor_antre"
+  },
+  {
+   "from": "t_mengisi_formulir_pendaftaran",
+   "to": "t_menerima_formulir_pendaftara"
+  },
+  {
+   "from": "t_menerima_notifikasi_nomor_an",
+   "to": "t_melakukan_check_in_di_loket"
+  },
+  {
+   "from": "t_melakukan_check_in_di_loket",
+   "to": "t_verifikasi_nomor_antrean_ide"
+  },
+  {
+   "from": "start_",
+   "to": "t_mengisi_formulir_pendaftaran"
+  },
+  {
+   "from": "bnd_timer",
+   "to": "t_mengarahkan_pasien_ke_loket",
+   "label": "10 menit"
+  },
+  {
+   "from": "t_verifikasi_nomor_antrean_ide",
+   "to": "t_lanjut_ke_ruang_pemeriksaan"
+  },
+  {
+   "from": "t_mengarahkan_pasien_ke_loket",
+   "to": "t_verifikasi_ktp_data_pendafta"
+  },
+  {
+   "from": "t_lanjut_ke_ruang_pemeriksaan",
+   "to": "gw_"
+  },
+  {
+   "from": "gw_",
+   "to": "t_memanggil_pasien_untuk_pemer"
+  },
+  {
+   "from": "t_verifikasi_berhasil",
+   "to": "gw_"
+  },
+  {
+   "from": "t_verifikasi_ktp_data_pendafta",
+   "to": "t_verifikasi_berhasil"
+  },
+  {
+   "from": "t_memanggil_pasien_untuk_pemer",
+   "to": "t_melakukan_pemeriksaan_awal"
+  },
+  {
+   "from": "t_melakukan_pemeriksaan_awal",
+   "to": "and_"
+  },
+  {
+   "from": "t_memeriksa_suhu_tubuh",
+   "to": "and__2"
+  },
+  {
+   "from": "t_memeriksa_tekanan_darah",
+   "to": "and__2"
+  },
+  {
+   "from": "t_memeriksa_denyut_nadi",
+   "to": "and__2"
+  },
+  {
+   "from": "t_mencatat_hasil_pemeriksaan_k",
+   "to": "t_mengarahkan_pasien_ke_ruang"
+  },
+  {
+   "from": "t_mengarahkan_pasien_ke_ruang",
+   "to": "and__3"
+  },
+  {
+   "from": "and_",
+   "to": "t_memeriksa_tekanan_darah"
+  },
+  {
+   "from": "and_",
+   "to": "t_memeriksa_denyut_nadi"
+  },
+  {
+   "from": "and_",
+   "to": "t_memeriksa_suhu_tubuh"
+  },
+  {
+   "from": "and__2",
+   "to": "t_mencatat_hasil_pemeriksaan_k"
+  },
+  {
+   "from": "t_memeriksa_kondisi_pasien",
+   "to": "and__4"
+  },
+  {
+   "from": "t_menanyakan_keluhan_pasien",
+   "to": "and__4"
+  },
+  {
+   "from": "t_membaca_hasil_pemeriksaan_aw",
+   "to": "and__4"
+  },
+  {
+   "from": "t_menetapkan_diagnosis_membuat",
+   "to": "ev_pelayanan_obat_dan_administr"
+  },
+  {
+   "from": "t_membuat_permintaan_melalui_s",
+   "to": "t_menerima_permintaan"
+  },
+  {
+   "from": "and__3",
+   "to": "t_memeriksa_kondisi_pasien"
+  },
+  {
+   "from": "and__3",
+   "to": "t_menanyakan_keluhan_pasien"
+  },
+  {
+   "from": "and__3",
+   "to": "t_membaca_hasil_pemeriksaan_aw"
+  },
+  {
+   "from": "gw_perlu_lab",
+   "to": "gw__3",
+   "label": "tidak"
+  },
+  {
+   "from": "gw_perlu_lab",
+   "to": "t_membuat_permintaan_melalui_s",
+   "label": "iya"
+  },
+  {
+   "from": "and__4",
+   "to": "gw_perlu_lab"
+  },
+  {
+   "from": "or_",
+   "to": "t_meninjau_hasil_pemeriksaan_l"
+  },
+  {
+   "from": "t_meninjau_hasil_pemeriksaan_l",
+   "to": "gw__3"
+  },
+  {
+   "from": "t_menerima_permintaan",
+   "to": "t_memanggil_pasien"
+  },
+  {
+   "from": "t_memanggil_pasien",
+   "to": "t_mengambil_sampel_dan_melakuk"
+  },
+  {
+   "from": "bnd_timer_2",
+   "to": "t_mengirim_notifikasi_keterlam",
+   "label": "30 menit"
+  },
+  {
+   "from": "t_mengambil_sampel_dan_melakuk",
+   "to": "t_mencatat_dan_mengirim_hasil"
+  },
+  {
+   "from": "t_mengirim_notifikasi_keterlam",
+   "to": "or_"
+  },
+  {
+   "from": "t_mencatat_dan_mengirim_hasil",
+   "to": "or_"
+  },
+  {
+   "from": "gw__2",
+   "to": "t_buat_nomor_antrean"
+  },
+  {
+   "from": "gw_pilihan_pasien",
+   "to": "ev_pendaftaran_dibatalkan",
+   "label": "batal"
+  },
+  {
+   "from": "gw__3",
+   "to": "t_menetapkan_diagnosis_membuat"
+  },
+  {
+   "from": "ev_pelayanan_obat_dan_administr_2",
+   "to": "and__5"
+  },
+  {
+   "from": "and__5",
+   "to": "t_menerima_resep_memeriksa_ket"
+  },
+  {
+   "from": "and__5",
+   "to": "t_menghitung_biaya_layanan"
+  },
+  {
+   "from": "t_menghitung_biaya_layanan",
+   "to": "t_memeriksa_jenis_pembayaran"
+  },
+  {
+   "from": "t_memeriksa_jenis_pembayaran",
+   "to": "gw_jenis_pembayaran"
+  },
+  {
+   "from": "gw_jenis_pembayaran",
+   "to": "t_mengirim_data_pelayanan",
+   "label": "BPJS"
+  },
+  {
+   "from": "gw_jenis_pembayaran",
+   "to": "t_menampilkan_jumlah_tagihan",
+   "label": "umum"
+  },
+  {
+   "from": "bnd_error",
+   "to": "t_menghentikan_proses_pengirim"
+  },
+  {
+   "from": "t_menghentikan_proses_pengirim",
+   "to": "t_menampilkan_informasi_permas"
+  },
+  {
+   "from": "t_menampilkan_informasi_permas",
+   "to": "t_memeriksa_data_klaim"
+  },
+  {
+   "from": "t_menampilkan_jumlah_tagihan",
+   "to": "t_melakukan_pembayaran"
+  },
+  {
+   "from": "t_melakukan_pembayaran",
+   "to": "t_mencatat_transaksi"
+  },
+  {
+   "from": "t_mencatat_transaksi",
+   "to": "t_ubah_status_pembayaran_menja"
+  },
+  {
+   "from": "t_memeriksa_data_klaim",
+   "to": "t_memperbaiki_data_klaim"
+  },
+  {
+   "from": "t_memperbaiki_data_klaim",
+   "to": "t_mengirim_data_pelayanan"
+  },
+  {
+   "from": "t_mencatat_status_klaim_berhas",
+   "to": "gw__4"
+  },
+  {
+   "from": "t_mengirim_data_pelayanan",
+   "to": "t_mencatat_status_klaim_berhas"
+  },
+  {
+   "from": "t_ubah_status_pembayaran_menja",
+   "to": "gw__4"
+  },
+  {
+   "from": "t_menerima_resep_memeriksa_ket",
+   "to": "and__6"
+  },
+  {
+   "from": "gw__4",
+   "to": "and__6"
+  },
+  {
+   "from": "and__6",
+   "to": "t_memanggil_pasien_dan_menyera"
+  },
+  {
+   "from": "t_memanggil_pasien_dan_menyera",
+   "to": "t_menjelaskan_aturan_dan_dosis"
+  },
+  {
+   "from": "t_menjelaskan_aturan_dan_dosis",
+   "to": "t_menerima_obat"
+  },
+  {
+   "from": "t_menerima_obat",
+   "to": "t_memperbarui_status_pelayanan"
+  },
+  {
+   "from": "t_memperbarui_status_pelayanan",
+   "to": "t_mengirim_notifikasi_pelayana"
+  },
+  {
+   "from": "t_mengirim_notifikasi_pelayana",
+   "to": "end_"
+  },
+  {
+   "from": "ev_pendaftaran_dibatalkan_2",
+   "to": "end_"
+  }
+ ],
+ "messageFlows": [
+  {
+   "from": "t_pengecekan_status_peserta_bp",
+   "to": "pool_bpjs"
+  },
+  {
+   "from": "t_mengirim_data_pelayanan",
+   "to": "pool_bpjs"
+  }
+ ]
+}

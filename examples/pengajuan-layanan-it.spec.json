@@ -1,0 +1,240 @@
+{
+ "name": "Pengajuan Layanan IT",
+ "options": {
+  "single_start_end": false,
+  "lane_order": "best"
+ },
+ "pools": [
+  {
+   "id": "pool_pengajuan_layanan_it",
+   "name": "Pengajuan Layanan IT"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "start_pengajuan_masuk",
+   "type": "startEvent",
+   "name": "Pengajuan masuk",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "t_terima_formulir_pengajuan_it",
+   "type": "receiveTask",
+   "name": "Terima formulir pengajuan IT",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "t_validasi_kelengkapan_tiket",
+   "type": "scriptTask",
+   "name": "Validasi kelengkapan tiket",
+   "pool": "pool_pengajuan_layanan_it",
+   "script": "function validateTicket(ticket) { return !!ticket.requester && !!ticket.description && !!ticket.category; }"
+  },
+  {
+   "id": "t_tentukan_prioritas_tiket",
+   "type": "businessRuleTask",
+   "name": "Tentukan prioritas tiket",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "t_minta_klarifikasi_pemohon",
+   "type": "sendTask",
+   "name": "Minta klarifikasi pemohon",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "evgw_menunggu_respons_atau_batas",
+   "type": "eventBasedGateway",
+   "name": "Menunggu respons atau batas waktu",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "ev_klarifikasi_diterima",
+   "type": "intermediateCatchEvent",
+   "trigger": "message",
+   "name": "Klarifikasi diterima",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "ev_48_jam_tanpa_respons",
+   "type": "intermediateCatchEvent",
+   "trigger": "timer",
+   "name": "48 jam tanpa respons",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "sub_penanganan_gangguan_it",
+   "type": "subProcess",
+   "name": "Penanganan gangguan IT",
+   "pool": "pool_pengajuan_layanan_it",
+   "children": {
+    "nodes": [
+     {
+      "id": "start_mulai_penanganan",
+      "type": "startEvent",
+      "name": "Mulai penanganan",
+      "pool": "sub"
+     },
+     {
+      "id": "t_diagnosis_awal",
+      "type": "userTask",
+      "name": "Diagnosis awal",
+      "pool": "sub"
+     },
+     {
+      "id": "t_lakukan_perbaikan",
+      "type": "manualTask",
+      "name": "Lakukan perbaikan",
+      "pool": "sub"
+     },
+     {
+      "id": "t_uji_hasil_perbaikan",
+      "type": "userTask",
+      "name": "Uji hasil perbaikan",
+      "pool": "sub"
+     },
+     {
+      "id": "end_penanganan_selesai",
+      "type": "endEvent",
+      "name": "Penanganan selesai",
+      "pool": "sub"
+     }
+    ],
+    "flows": [
+     {
+      "from": "start_mulai_penanganan",
+      "to": "t_diagnosis_awal"
+     },
+     {
+      "from": "t_diagnosis_awal",
+      "to": "t_lakukan_perbaikan"
+     },
+     {
+      "from": "t_lakukan_perbaikan",
+      "to": "t_uji_hasil_perbaikan"
+     },
+     {
+      "from": "t_uji_hasil_perbaikan",
+      "to": "end_penanganan_selesai"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bnd_pengingat_sla_2_jam",
+   "type": "boundaryEvent",
+   "trigger": "timer",
+   "name": "Pengingat SLA 2 jam",
+   "pool": "pool_pengajuan_layanan_it",
+   "attachedTo": "sub_penanganan_gangguan_it",
+   "interrupting": false
+  },
+  {
+   "id": "t_kirim_hasil_penanganan",
+   "type": "sendTask",
+   "name": "Kirim hasil penanganan",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "end_tiket_selesai",
+   "type": "endEvent",
+   "name": "Tiket selesai",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "t_tutup_tiket_tanpa_respons",
+   "type": "manualTask",
+   "name": "Tutup tiket tanpa respons",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "end_tiket_ditutup",
+   "type": "endEvent",
+   "name": "Tiket ditutup",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "t_kirim_pengingat_ke_teknisi",
+   "type": "sendTask",
+   "name": "Kirim pengingat ke teknisi",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "end_pengingat_terkirim",
+   "type": "endEvent",
+   "name": "Pengingat terkirim",
+   "pool": "pool_pengajuan_layanan_it"
+  },
+  {
+   "id": "note_timer_2_jam_bersifat_non_int",
+   "type": "textAnnotation",
+   "name": "Timer 2 jam bersifat non-interrupting: proses penanganan tetap berjalan, sementara pengingat dikirim ke teknisi."
+  }
+ ],
+ "flows": [
+  {
+   "from": "start_pengajuan_masuk",
+   "to": "t_terima_formulir_pengajuan_it"
+  },
+  {
+   "from": "t_terima_formulir_pengajuan_it",
+   "to": "t_validasi_kelengkapan_tiket"
+  },
+  {
+   "from": "t_validasi_kelengkapan_tiket",
+   "to": "t_tentukan_prioritas_tiket"
+  },
+  {
+   "from": "t_tentukan_prioritas_tiket",
+   "to": "t_minta_klarifikasi_pemohon"
+  },
+  {
+   "from": "t_minta_klarifikasi_pemohon",
+   "to": "evgw_menunggu_respons_atau_batas"
+  },
+  {
+   "from": "evgw_menunggu_respons_atau_batas",
+   "to": "ev_klarifikasi_diterima",
+   "label": "Klarifikasi diterima"
+  },
+  {
+   "from": "evgw_menunggu_respons_atau_batas",
+   "to": "ev_48_jam_tanpa_respons",
+   "label": "Batas waktu habis"
+  },
+  {
+   "from": "ev_klarifikasi_diterima",
+   "to": "sub_penanganan_gangguan_it"
+  },
+  {
+   "from": "ev_48_jam_tanpa_respons",
+   "to": "t_tutup_tiket_tanpa_respons"
+  },
+  {
+   "from": "t_tutup_tiket_tanpa_respons",
+   "to": "end_tiket_ditutup"
+  },
+  {
+   "from": "sub_penanganan_gangguan_it",
+   "to": "t_kirim_hasil_penanganan"
+  },
+  {
+   "from": "t_kirim_hasil_penanganan",
+   "to": "end_tiket_selesai"
+  },
+  {
+   "from": "bnd_pengingat_sla_2_jam",
+   "to": "t_kirim_pengingat_ke_teknisi"
+  },
+  {
+   "from": "t_kirim_pengingat_ke_teknisi",
+   "to": "end_pengingat_terkirim"
+  }
+ ],
+ "associations": [
+  {
+   "from": "t_tentukan_prioritas_tiket",
+   "to": "note_timer_2_jam_bersifat_non_int"
+  }
+ ]
+}
