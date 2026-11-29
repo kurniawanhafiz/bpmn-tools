@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<UserPreferences xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OpenedItems>
+    <ModelItem ItemType="Diagram" DiagramId="{DIAG_ID}" IsSelected="true" />
+  </OpenedItems>
+</UserPreferences>
