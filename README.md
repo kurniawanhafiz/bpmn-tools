@@ -189,7 +189,7 @@ file atribut Bizagi, dan tumpang tindih panah.
 - draw.io bukan format target.
 
 ## Changelog
-Lihat [CHANGELOG.id.md](CHANGELOG.id.md) ([English](CHANGELOG.md)). Versi saat ini: **0.4.0-alpha**.
+Lihat [CHANGELOG.id.md](CHANGELOG.md) ([English](CHANGELOG.en.md)). Versi saat ini: **0.4.0-alpha**.
 
 ## Lisensi
 [MIT](LICENSE) © 2026 Kurniawan Hafiz. Bizagi adalah merek dagang Bizagi Ltd; Camunda adalah merek dagang Camunda Services GmbH. Proyek ini
