@@ -1,6 +1,6 @@
 # bpmn-tools
 
-English | [Bahasa Indonesia](README.id.md)
+English | [Bahasa Indonesia](README.md)
 
 ![version](https://img.shields.io/badge/version-0.4.0--alpha-orange) ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3-informational)
 
