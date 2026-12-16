@@ -1,6 +1,6 @@
 # Changelog
 
-[English](CHANGELOG.md) | Bahasa Indonesia
+[English](CHANGELOG.en.md) | Bahasa Indonesia
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/). Versi mengikuti [SemVer](https://semver.org/) dengan tag pra-rilis.
 
