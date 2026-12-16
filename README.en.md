@@ -187,7 +187,7 @@ Bizagi attribute files and arrow overlaps.
 - draw.io is not a target format.
 
 ## Changelog
-See [CHANGELOG.md](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)). Current version: **0.4.0-alpha**.
+See [CHANGELOG.md](CHANGELOG.en.md) ([Bahasa Indonesia](CHANGELOG.md)). Current version: **0.4.0-alpha**.
 
 ## License
 [MIT](LICENSE) © 2026 Kurniawan Hafiz. Bizagi is a trademark of Bizagi Ltd; Camunda is a trademark of Camunda Services GmbH. This project is
