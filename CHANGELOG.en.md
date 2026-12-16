@@ -1,6 +1,6 @@
 # Changelog
 
-English | [Bahasa Indonesia](CHANGELOG.id.md)
+English | [Bahasa Indonesia](CHANGELOG.md)
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/) with a pre-release tag.
 
